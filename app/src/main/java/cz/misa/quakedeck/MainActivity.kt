@@ -3986,9 +3986,7 @@ private fun ReportCardGrid(
 ) {
     val context = LocalContext.current
     val stationPoint = selectedStation?.takeIf { !it.isArea }
-    val station = stationPoint?.stationName
-        ?.takeIf { it.isNotBlank() }
-        ?.let { StationCatalog.lookup(stationPoint.prefecture, it) }
+    val station = stationPoint?.let(StationCatalog::lookup)
     val stationDetails = station?.let { StationCatalog.details(context, it) }
     val showStationInfo = stationPoint != null && stationInfoVisible
     val eventLocation = remember(displayPlace, language) {
@@ -5393,10 +5391,7 @@ private fun ObservedIntensityGroups(
     val hierarchy = remember(points, municipalityMap, language) {
         buildObservedIntensityHierarchy(points) { point ->
             if (point.isArea) return@buildObservedIntensityHierarchy null
-            val stationName = point.stationName?.takeIf { it.isNotBlank() }
-                ?: return@buildObservedIntensityHierarchy null
-            val station = StationCatalog.lookup(point.prefecture, stationName)
-                ?: return@buildObservedIntensityHierarchy null
+            val station = StationCatalog.lookup(point) ?: return@buildObservedIntensityHierarchy null
             val details = StationCatalog.details(context, station)
             ObservedStationIdentity(
                 stationCode = station.code,
@@ -6470,9 +6465,10 @@ private fun ObservedStationRow(
     val sourcePlaceName = point.stationName
         ?.takeIf { it.isNotBlank() }
         ?: point.name.substringAfterLast(" · ")
-    val auditedStationLabel = if (point.isArea) null else {
-        StationCatalog.approvedEnglishName(context, point.prefecture, sourcePlaceName)
+    val station = point.takeUnless { it.isArea }?.let {
+        StationCatalog.lookup(it) ?: StationCatalog.lookup(it.prefecture, sourcePlaceName)
     }
+    val auditedStationLabel = station?.let { StationCatalog.approvedEnglishName(context, it) }
     val officialPlaceLabel = auditedStationLabel ?: if (point.isArea) {
         PlaceNameTranslator.intensityReportingArea(
             context,
@@ -6508,9 +6504,7 @@ private fun ObservedStationRow(
     }
     val stationLabel = automaticTranslation?.let { "$it ($sourcePlaceName)" }
         ?: officialPlaceLabel.ifBlank { sourcePlaceName }
-    val provider = point.stationName
-        ?.takeIf { !point.isArea }
-        ?.let { StationCatalog.lookup(point.prefecture, it)?.provider }
+    val provider = station?.provider
     Column(
         Modifier
             .fillMaxWidth()
@@ -9464,11 +9458,9 @@ private fun JapanMap(
                         val label = if (useJapaneseNames) {
                             point.stationName.orEmpty()
                         } else {
-                            StationCatalog.approvedEnglishName(
-                                context,
-                                point.prefecture,
-                                point.stationName.orEmpty()
-                            ) ?: PlaceNameTranslator.observation(context, point.name, language)
+                            StationCatalog.lookup(point)
+                                ?.let { StationCatalog.approvedEnglishName(context, it) }
+                                ?: PlaceNameTranslator.observation(context, point.name, language)
                                 .substringAfterLast(" · ")
                         }
                         labelDrawn = drawMapText(

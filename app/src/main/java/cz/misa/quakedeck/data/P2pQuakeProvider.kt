@@ -1520,25 +1520,23 @@ class P2pQuakeProvider(
 
     private fun enrichKnownStationCoordinates() {
         fun enrich(event: EarthquakeEvent): EarthquakeEvent {
-            var changed = false
+            val observedAt = EewLifecyclePolicy.sourceMillis(event.originTime)?.let(Instant::ofEpochMilli)
             val points = event.points.map { point ->
                 if (
                     point.isArea ||
-                    point.stationName.isNullOrBlank() ||
-                    (point.latitude != null && point.longitude != null)
+                    (point.stationCode != null && point.latitude != null && point.longitude != null)
                 ) {
                     point
                 } else {
-                    val station = StationCatalog.lookup(point.prefecture, point.stationName)
-                    if (station == null) {
-                        point
-                    } else {
-                        changed = true
-                        point.copy(latitude = station.latitude, longitude = station.longitude)
-                    }
+                    val station = StationCatalog.resolveObservation(
+                        point.stationCode, point.prefecture, point.stationName.orEmpty(), observedAt
+                    )
+                    station?.let {
+                        point.copy(latitude = it.latitude, longitude = it.longitude, stationCode = it.code)
+                    } ?: point
                 }
             }
-            return if (changed) event.copy(points = points) else event
+            return if (points != event.points) event.copy(points = points) else event
         }
 
         var changed = false
@@ -3424,6 +3422,7 @@ class P2pQuakeProvider(
 
         val time = earthquake.optString("time", issue?.optString("time").orEmpty())
         if (time.isBlank()) return null
+        val observedAt = EewLifecyclePolicy.sourceMillis(time)?.let(Instant::ofEpochMilli)
         val pointsJson = json.optJSONArray("points")
         val points = buildList {
             if (pointsJson != null) {
@@ -3435,9 +3434,10 @@ class P2pQuakeProvider(
                     val isArea = point.optBoolean("isArea", false) ||
                         issueType.equals("ScalePrompt", ignoreCase = true)
                     val sourcePrefecture = point.optString("pref")
+                    val sourceStationCode = point.optString("stationCode")
+                        .takeIf { !isArea && it.isNotBlank() && it != "null" }
                     val station = if (isArea) null else {
-                        StationCatalog.lookupByCode(point.optString("stationCode"))
-                            ?: StationCatalog.lookup(sourcePrefecture, addr)
+                        StationCatalog.resolveObservation(sourceStationCode, sourcePrefecture, addr, observedAt)
                     }
                     val regionCode = point.optString("regionCode").takeIf(String::isNotBlank)
                     val pref = sourcePrefecture.ifBlank {
@@ -3458,6 +3458,7 @@ class P2pQuakeProvider(
                                 longitude = station?.longitude,
                                 prefecture = pref,
                                 stationName = addr.takeIf { it.isNotBlank() },
+                                stationCode = station?.code ?: sourceStationCode,
                                 isArea = isArea,
                                 regionCode = regionCode
                             )
@@ -3465,7 +3466,7 @@ class P2pQuakeProvider(
                     }
                 }
             }
-        }.distinctBy { it.name to it.intensity }
+        }.distinctBy { (it.stationCode ?: it.name) to it.intensity }
             .sortedByDescending { scaleRank(it.intensity) }
 
         // All ordinary JMA reports for one incident share the earthquake origin
@@ -3652,7 +3653,8 @@ class P2pQuakeProvider(
             !authoritativeCarriesIntensity -> supplementary.points
             authoritative.points.isEmpty() -> supplementary.points
             intensityCorrection -> authoritative.points
-            else -> mergeIntensityPoints(supplementary.points, authoritative.points)
+            else -> mergeConfirmedIntensityPoints(supplementary.points, authoritative.points)
+                .sortedByDescending { scaleRank(it.intensity) }
         }
 
         // Once a detailed report gives individual stations, its earlier
@@ -3770,34 +3772,6 @@ class P2pQuakeProvider(
         EarthquakeReportStage.INITIAL_INTENSITY -> 2
         EarthquakeReportStage.DISTANT -> 1
         EarthquakeReportStage.UNKNOWN -> 0
-    }
-
-    private fun mergeIntensityPoints(
-        existing: List<IntensityPoint>,
-        incoming: List<IntensityPoint>
-    ): List<IntensityPoint> {
-        val merged = LinkedHashMap<String, IntensityPoint>()
-        fun key(point: IntensityPoint): String = listOf(
-            point.prefecture.trim(),
-            point.stationName.orEmpty().trim(),
-            point.name.trim(),
-            point.isArea.toString()
-        ).joinToString("|")
-        existing.forEach { point -> merged[key(point)] = point }
-        incoming.forEach { point ->
-            val pointKey = key(point)
-            val previous = merged[pointKey]
-            merged[pointKey] = if (
-                previous != null &&
-                (point.latitude == null || point.longitude == null) &&
-                previous.latitude != null && previous.longitude != null
-            ) {
-                point.copy(latitude = previous.latitude, longitude = previous.longitude)
-            } else {
-                point
-            }
-        }
-        return merged.values.sortedByDescending { scaleRank(it.intensity) }
     }
 
     private fun isOlderSerial(incoming: String?, current: String?): Boolean {

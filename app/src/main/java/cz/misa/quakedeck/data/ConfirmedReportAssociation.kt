@@ -39,3 +39,45 @@ internal fun sameConfirmedBulletinAcrossOrigins(
 
 private fun normalizedCorrection(value: String?): String =
     value.orEmpty().trim().lowercase().takeUnless { it in setOf("none", "unknown") }.orEmpty()
+
+internal fun mergeConfirmedIntensityPoints(
+    existing: List<IntensityPoint>,
+    incoming: List<IntensityPoint>
+): List<IntensityPoint> {
+    fun labelKey(point: IntensityPoint): String = listOf(
+        point.prefecture.trim(),
+        point.stationName.orEmpty().trim(),
+        point.name.trim(),
+        point.isArea.toString()
+    ).joinToString("|")
+
+    val codesByLabel = (existing.asSequence() + incoming.asSequence())
+        .mapNotNull { point -> point.stationCode?.let { labelKey(point) to it } }
+        .groupBy({ it.first }, { it.second })
+        .mapValues { (_, codes) -> codes.distinct().singleOrNull() }
+
+    fun pointKey(point: IntensityPoint): String {
+        val label = labelKey(point)
+        val stationCode = point.stationCode ?: codesByLabel[label]
+        return stationCode?.let { "station:$it" } ?: "label:$label"
+    }
+
+    val merged = LinkedHashMap<String, IntensityPoint>()
+    existing.forEach { point -> merged[pointKey(point)] = point }
+    incoming.forEach { point ->
+        val key = pointKey(point)
+        val previous = merged[key]
+        val stationCode = point.stationCode ?: previous?.stationCode
+        merged[key] = when {
+            previous?.latitude != null && previous.longitude != null &&
+                (point.latitude == null || point.longitude == null) -> point.copy(
+                latitude = previous.latitude,
+                longitude = previous.longitude,
+                stationCode = stationCode
+            )
+            stationCode != point.stationCode -> point.copy(stationCode = stationCode)
+            else -> point
+        }
+    }
+    return merged.values.toList()
+}

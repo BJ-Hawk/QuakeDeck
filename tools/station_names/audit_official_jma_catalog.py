@@ -196,25 +196,39 @@ def audit(sources, output, baseline):
     metadata_path = ROOT / "outputs/station-name-audit/station_metadata_sources.json"
     metadata = read_json(metadata_path)
     metadata_rows = unique_index(metadata["stations"], lambda r: r["code"], "research code")
+    retired_rows = unique_index(old_document.get("retiredStations", []), lambda r: r[0], "retired code")
+    retired_metadata = unique_index(
+        metadata.get("retiredStations", []), lambda r: r["code"], "retired research code"
+    )
     metadata_differences = []
     mapping = {"code": 0, "nameJa": 1, "prefectureJa": 2, "catalogueLatitude": 3,
                "catalogueLongitude": 4, "providerJa": 5, "areaCode": 6,
                "areaNameJa": 7, "municipalityCode": 8}
-    for code, row in candidate_by_code.items():
-        if code not in metadata_rows:
-            metadata_differences.append({"code": code, "field": "missingResearchRecord"})
-            continue
-        for key, index in mapping.items():
-            value = metadata_rows[code].get(key)
-            equal = Decimal(str(value)) == Decimal(str(row[index])) if index in (3, 4) else value == row[index]
-            if not equal:
-                metadata_differences.append({"code": code, "field": key,
-                                             "research": value, "candidate": row[index]})
+    for catalogue, research in ((candidate_by_code, metadata_rows), (retired_rows, retired_metadata)):
+        for code, row in catalogue.items():
+            record = research.get(code)
+            if record is None:
+                metadata_differences.append({"code": code, "field": "missingResearchRecord"})
+                continue
+            for key, index in mapping.items():
+                value = record.get(key)
+                equal = Decimal(str(value)) == Decimal(str(row[index])) if index in (3, 4) else value == row[index]
+                if not equal:
+                    metadata_differences.append({"code": code, "field": key,
+                                                 "research": value, "candidate": row[index]})
     english_path = ROOT / "app/src/main/res/raw/station_english_names.json"
-    english_codes = set(read_json(english_path)["names"])
-    english_orphans = sorted(english_codes - candidate_by_code.keys())
-    research_orphans = sorted(metadata_rows.keys() - candidate_by_code.keys())
-    result = "PASS" if not (additions or removals or differences or metadata_differences or research_orphans or english_orphans) else "REVIEW_REQUIRED"
+    english_names = read_json(english_path)["names"]
+    expected_english_codes = candidate_by_code.keys() | retired_rows.keys()
+    english_orphans = sorted(english_names.keys() - expected_english_codes)
+    missing_english = sorted(code for code in expected_english_codes if not english_names.get(code))
+    research_orphans = sorted(
+        (metadata_rows.keys() - candidate_by_code.keys()) | (retired_metadata.keys() - retired_rows.keys())
+    )
+    retired_collisions = sorted(candidate_by_code.keys() & retired_rows.keys())
+    result = "REVIEW_REQUIRED" if any((
+        additions, removals, differences, metadata_differences, research_orphans,
+        english_orphans, missing_english, retired_collisions,
+    )) else "PASS"
     catalog_metadata = {
         "version": 1, "source": "Japan Meteorological Agency (JMA)",
         "sourceUrls": [MAP_URL, code_url],
@@ -229,7 +243,11 @@ def audit(sources, output, baseline):
         "processing": "Exact Japanese-name join of all official map stations to sheet 24; prefecture/operator labels decoded using JMA map.js. Published coordinate values retained without rounding. Code-table entries absent from the station map are excluded; this is a QuakeDeck adaptation, not an unmodified JMA product.",
         "codeTableEntriesWithoutMapCoordinates": extra_codes,
     }
-    candidate = {**catalog_metadata, "stations": candidate_rows}
+    retained_history = {
+        key: old_document[key] for key in ("retiredAt", "stationNameAliases", "retiredStations")
+        if key in old_document
+    }
+    candidate = {**catalog_metadata, **retained_history, "stations": candidate_rows}
     summary = {
         "result": result, "scope": "Complete JMA public station-map inventory, joined to official XML codes",
         "createdAtUtc": datetime.now(timezone.utc).isoformat(),
@@ -247,10 +265,12 @@ def audit(sources, output, baseline):
         "municipalityParents": len({r[8] for r in candidate_rows}),
         "operatorCounts": dict(Counter(r[5] for r in candidate_rows)),
         "researchMetadata": {"sha256": digest(metadata_path), "rows": len(metadata_rows),
+                             "retiredRows": len(retired_metadata),
                              "fieldDifferences": metadata_differences,
                              "orphanCodes": research_orphans},
-        "englishNames": {"sha256": digest(english_path), "rows": len(english_codes),
-                         "orphanCodes": english_orphans},
+        "englishNames": {"sha256": digest(english_path), "rows": len(english_names),
+                         "missingCodes": missing_english, "orphanCodes": english_orphans},
+        "retiredCodeCollisions": retired_collisions,
         "baselineCanonicalStationSha256": canonical_hash(old_rows),
         "candidateCanonicalStationSha256": canonical_hash(candidate_rows),
         "sourceFiles": source_records,

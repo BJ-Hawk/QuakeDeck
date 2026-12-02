@@ -103,6 +103,7 @@ object NotificationEventPayload {
                             .putNullable("longitude", point.longitude?.takeIf { it.isFinite() })
                             .put("prefecture", point.prefecture)
                             .putNullable("stationName", point.stationName)
+                            .putNullable("stationCode", point.stationCode)
                             .put("isArea", point.isArea)
                             .putNullable("regionCode", point.regionCode)
                             .put("isPlum", point.isPlum)
@@ -133,6 +134,7 @@ object NotificationEventPayload {
                         longitude = point.nullableDouble("longitude"),
                         prefecture = point.optString("prefecture"),
                         stationName = point.nullableString("stationName"),
+                        stationCode = point.nullableString("stationCode"),
                         isArea = point.optBoolean("isArea", false),
                         regionCode = point.nullableString("regionCode"),
                         isPlum = point.optBoolean("isPlum", false),

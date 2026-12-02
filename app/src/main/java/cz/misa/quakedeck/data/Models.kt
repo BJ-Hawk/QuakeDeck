@@ -65,7 +65,8 @@ data class IntensityPoint(
     val isArea: Boolean = false,
     val regionCode: String? = null,
     val isPlum: Boolean = false,
-    val isWarning: Boolean = false
+    val isWarning: Boolean = false,
+    val stationCode: String? = null
 )
 
 @Immutable

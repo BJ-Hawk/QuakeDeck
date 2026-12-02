@@ -114,13 +114,7 @@ class JmaRegionalMapData(
             ?.takeIf { it.isNotBlank() }
             ?.let(quakeByCode::get)
             ?.let { return listOf(it) }
-        val station = if (point.isArea) {
-            null
-        } else {
-            point.stationName
-                ?.takeIf { it.isNotBlank() }
-                ?.let { StationCatalog.lookup(point.prefecture, it) }
-        }
+        val station = point.takeUnless { it.isArea }?.let(StationCatalog::lookup)
         station?.areaCode
             ?.takeIf { it.isNotBlank() }
             ?.let(quakeByCode::get)
@@ -169,13 +163,7 @@ class JmaRegionalMapData(
 
     /** Resolve one EEW forecast point without falling back to detailed geometry. */
     fun resolveEewAreas(point: IntensityPoint): List<JmaAreaShape> {
-        val station = if (point.isArea) {
-            null
-        } else {
-            point.stationName
-                ?.takeIf { it.isNotBlank() }
-                ?.let { StationCatalog.lookup(point.prefecture, it) }
-        }
+        val station = point.takeUnless { it.isArea }?.let(StationCatalog::lookup)
         val candidates = buildList {
             point.name.substringAfterLast(" · ").takeIf { it.isNotBlank() }?.let(::add)
             point.name.takeIf { it.isNotBlank() }?.let(::add)
@@ -278,9 +266,7 @@ class JmaMunicipalityMapData(
 
     /** Resolve one actual observation station to its JMA municipality or ward. */
     fun resolveObservation(point: IntensityPoint): JmaAreaShape? {
-        val station = point.stationName
-            ?.takeIf { it.isNotBlank() }
-            ?.let { StationCatalog.lookup(point.prefecture, it) }
+        val station = StationCatalog.lookup(point)
         // Archived report sequences can preserve a station entry with the
         // preliminary report's area flag. Reject a genuine area, but let an
         // exact bundled-catalogue station continue to its municipality.

@@ -125,6 +125,7 @@ internal class RecentReportCache(context: Context) {
         .putNullable("longitude", point.longitude?.takeIf { it.isFinite() })
         .put("prefecture", point.prefecture)
         .putNullable("stationName", point.stationName)
+        .putNullable("stationCode", point.stationCode)
         .put("isArea", point.isArea)
 
     private fun eventFromJson(json: JSONObject): EarthquakeEvent? {
@@ -217,6 +218,7 @@ internal class RecentReportCache(context: Context) {
             longitude = json.nullableDouble("longitude"),
             prefecture = json.optString("prefecture"),
             stationName = json.nullableString("stationName"),
+            stationCode = json.nullableString("stationCode"),
             isArea = json.optBoolean("isArea", false)
         )
     }

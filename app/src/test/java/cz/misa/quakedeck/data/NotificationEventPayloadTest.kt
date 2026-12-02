@@ -9,6 +9,17 @@ import org.junit.Test
 
 class NotificationEventPayloadTest {
     @Test
+    fun confirmedNotificationRetainsResolvedStationIdentity() {
+        val event = testEvent(kind = EarthquakeEventKind.CONFIRMED).copy(
+            points = listOf(IntensityPoint("報告地点", "3", stationCode = "3520600"))
+        )
+
+        val launch = NotificationEventPayload.decodeLaunch(NotificationEventPayload.encode(event))
+
+        assertEquals("3520600", launch?.event?.points?.single()?.stationCode)
+    }
+
+    @Test
     fun explicitEarthquakeLaunchKindCannotRestoreAnEewEvent() {
         val event = testEvent(kind = EarthquakeEventKind.EEW)
         val payload = NotificationEventPayload.decodeLaunch(

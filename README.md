@@ -2,7 +2,7 @@
 
 QuakeDeck is an Android earthquake-monitoring prototype focused on Japan. It uses Kotlin and Jetpack Compose to combine live P2PQuake/JMA reports, EEW visualization, observed intensity mapping, tsunami information, historical report browsing, and deterministic Sandbox testing in one map-first interface.
 
-Current version: **0.10.4-dev.6**. QuakeDeck is still pre-1.0 and should not be treated as an official emergency-warning application.
+Current version: **0.10.4-dev.7**. QuakeDeck is still pre-1.0 and should not be treated as an official emergency-warning application.
 
 The current compound hotfix includes notification authentication, authoritative tsunami restoration, OAuth session safeguards, streamed backfill, notification-worker/resource cleanup and private backup settings. The temporary incident-specific saved-report correction has been removed; general felt-count association and cache handling remain intact. FULL/LITE compilation and all 198 remaining tests pass in each edition; Android lint has no errors. Device/live and performance checks remain pending. See [the remediation continuation](workstreams/security-safety-performance-audit.md#12-november-2026--removal-follow-up-0104-dev4--253).
 
@@ -12,7 +12,7 @@ History now uses a persistent compact catalogue and a separate reader worker, av
 
 DM-D.S.S exercises can be received with **Settings → Data & connection → Receive silent test drills** (off by default). Drill labels remain visible in map/detail/destination views and phone/watch notifications, including notification taps. Drill notifications require the master notification switch and Android permission, remain silent even during quiet hours, and never wake the screen or request full screen. Real alerts take priority and drills stay out of earthquake History. Build, unit-test and device/live-drill checks for this addition are pending in Android Studio; see [the drill workstream](workstreams/silent-dmdss-test-drills.md).
 
-The bundled station catalogue now comes directly from JMA's official map and XML code tables. The [migration audit](outputs/jma-station-migration-audit/2026-09-02/README.md) confirms all 4,360 existing station records match in every field. Station updates are audited offline; source, processing and PDL1.0 credits are available in the app and in [the data notes](THIRD_PARTY_DATA.md).
+The bundled station catalogue uses JMA's official map and XML code tables. The November 2026 update brings the active map to 4,361 stations and preserves 13 superseded codes for older reports. Station updates are audited offline. Source, processing and PDL1.0 credits are available in the app and in [the data notes](THIRD_PARTY_DATA.md).
 
 > **Intentionally omitted EEW forecasting implementation**
 >

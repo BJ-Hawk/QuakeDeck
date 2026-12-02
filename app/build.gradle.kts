@@ -27,11 +27,14 @@ abstract class GenerateStationDetailsTask : DefaultTask() {
             ?: error("Invalid station metadata root")
         val schemaVersion = (root["schemaVersion"] as? Number)?.toInt()
             ?: error("Missing station metadata schemaVersion")
-        val stations = root["stations"] as? List<*>
+        val activeStations = root["stations"] as? List<*>
             ?: error("Missing station metadata stations")
-        require(stations.size == 4_360) {
-            "Expected 4,360 station metadata records; found ${stations.size}"
+        require(activeStations.size == 4_361) {
+            "Expected 4,361 active station metadata records; found ${activeStations.size}"
         }
+        val retiredStations = root["retiredStations"] as? List<*>
+            ?: error("Missing historical station metadata")
+        val stations = activeStations + retiredStations
 
         fun Map<*, *>.text(name: String): String? = this[name]
             ?.toString()
@@ -276,8 +279,8 @@ android {
         applicationId = "cz.misa.quakedeck"
         minSdk = 26
         targetSdk = 36
-        versionCode = 255
-        versionName = "0.10.4-dev.6"
+        versionCode = 256
+        versionName = "0.10.4-dev.7"
         buildConfigField("boolean", "SANDBOX_ENABLED", sandboxEnabled.toString())
         buildConfigField(
             "String",

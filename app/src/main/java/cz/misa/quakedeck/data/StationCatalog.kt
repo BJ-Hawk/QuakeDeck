@@ -2,8 +2,10 @@ package cz.misa.quakedeck.data
 
 import android.content.Context
 import cz.misa.quakedeck.R
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.time.Instant
 import java.util.Locale
 
 /**
@@ -101,21 +103,66 @@ fun shouldShowCatalogStation(
     visibility: StationProviderVisibility
 ): Boolean = !reportActive && visibility.includes(station)
 
+internal class StationCatalogData(
+    val activeStations: List<SeismicStation>,
+    val retiredStations: List<SeismicStation>,
+    private val retiredAt: Instant?,
+    aliases: Map<String, List<String>>
+) {
+    val byCode: Map<String, SeismicStation> = (activeStations + retiredStations).associateBy { it.code }
+
+    init {
+        require(byCode.size == activeStations.size + retiredStations.size) { "Duplicate station code" }
+        require(retiredStations.isEmpty() || retiredAt != null) { "Missing station retirement time" }
+        require(aliases.keys.all(byCode::containsKey)) { "Alias refers to an unknown station" }
+    }
+
+    private val activeNames = NameIndex(activeStations, aliases)
+    private val retiredNames = NameIndex(retiredStations, aliases)
+
+    fun resolve(code: String?, prefecture: String, name: String, observedAt: Instant?): SeismicStation? {
+        code?.let(byCode::get)?.let { return it }
+        if (name.isBlank()) return null
+        val historical = retiredAt != null && observedAt != null && observedAt < retiredAt
+        val nameKey = normalize(name)
+        val prefectureKey = normalize(prefecture) to nameKey
+        if (historical) retiredNames.byPrefecture[prefectureKey]?.let { return it }
+        activeNames.byPrefecture[prefectureKey]?.let { return it }
+        if (historical) retiredNames.byName[nameKey]?.let { return it }
+        return activeNames.byName[nameKey]
+    }
+
+    private class NameIndex(stations: List<SeismicStation>, aliases: Map<String, List<String>>) {
+        private val names = stations.flatMap { station ->
+            (listOf(station.nameJa) + aliases[station.code].orEmpty()).map { normalize(it) to station }
+        }
+        val byPrefecture = names.associate { (name, station) ->
+            (normalize(station.prefectureJa) to name) to station
+        }
+        val byName = names.toMap()
+    }
+
+    private companion object {
+        fun normalize(value: String): String = value
+            .replace("　", "")
+            .replace(" ", "")
+            .trim()
+            .lowercase(Locale.ROOT)
+    }
+}
+
 object StationCatalog {
     const val SOURCE_PAGE = "https://www.jma.go.jp/jma/kishou/know/jishin/intens-st/index.html"
     const val CODE_TABLE_PAGE = "https://xml.kishou.go.jp/tec_material.html"
     const val TERMS_PAGE = "https://www.jma.go.jp/jma/kishou/info/coment.html"
     private const val LEGACY_CACHE_FILE = "seismic_intensity_stations.json"
 
-    @Volatile private var stations: List<SeismicStation> = emptyList()
-    @Volatile private var byPrefAndName: Map<String, SeismicStation> = emptyMap()
-    @Volatile private var byCode: Map<String, SeismicStation> = emptyMap()
-    @Volatile private var byName: Map<String, SeismicStation> = emptyMap()
+    @Volatile private var catalog: StationCatalogData? = null
     @Volatile private var loaded = false
     @Volatile private var englishNames: Map<String, String>? = null
     @Volatile private var runtimeMetadata: StationRuntimeMetadata? = null
 
-    fun allStations(): List<SeismicStation> = stations
+    fun allStations(): List<SeismicStation> = catalog?.activeStations.orEmpty()
 
     fun approvedEnglishName(
         context: Context,
@@ -150,13 +197,20 @@ object StationCatalog {
     fun administrativeMetadata(context: Context): StationAdministrativeMetadata =
         stationRuntimeMetadata(context).administrative
 
-    fun lookupByCode(code: String): SeismicStation? = byCode[code]
+    fun lookupByCode(code: String): SeismicStation? = catalog?.byCode?.get(code)
 
-    fun lookup(prefectureJa: String, stationNameJa: String): SeismicStation? {
-        if (!loaded || stationNameJa.isBlank()) return null
-        return byPrefAndName[key(prefectureJa, stationNameJa)]
-            ?: byName[normalize(stationNameJa)]
-    }
+    fun lookup(prefectureJa: String, stationNameJa: String): SeismicStation? =
+        resolveObservation(null, prefectureJa, stationNameJa, null)
+
+    fun lookup(point: IntensityPoint): SeismicStation? =
+        resolveObservation(point.stationCode, point.prefecture, point.stationName.orEmpty(), null)
+
+    internal fun resolveObservation(
+        code: String?,
+        prefectureJa: String,
+        stationNameJa: String,
+        observedAt: Instant?
+    ): SeismicStation? = catalog?.resolve(code, prefectureJa, stationNameJa, observedAt)
 
     /** Load the audited official bundle off-thread; discard the obsolete cache. */
     fun loadAsync(context: Context, onReady: () -> Unit) {
@@ -184,16 +238,43 @@ object StationCatalog {
         val text = context.resources.openRawResource(R.raw.jma_intensity_stations)
             .bufferedReader(Charsets.UTF_8)
             .use { it.readText() }
-        publish(parseBundledStations(text))
+        val parsed = parseBundledCatalog(text)
+        require(parsed.activeStations.size >= 3_000) {
+            "Incomplete station catalogue: ${parsed.activeStations.size}"
+        }
+        synchronized(this) {
+            catalog = parsed
+            if (runtimeMetadata?.stationDetails?.keys?.containsAll(parsed.byCode.keys) == false) {
+                runtimeMetadata = null
+            }
+        }
+        loaded = true
     }
 
-    internal fun parseBundledStations(text: String): List<SeismicStation> {
+    internal fun parseBundledStations(text: String): List<SeismicStation> =
+        parseBundledCatalog(text).activeStations
+
+    internal fun parseBundledCatalog(text: String): StationCatalogData {
         val root = JSONObject(text)
         require(root.getInt("version") == 1) { "Unsupported station catalogue version" }
         require(root.getString("source") == "Japan Meteorological Agency (JMA)") {
             "Expected the audited official JMA catalogue"
         }
-        val array = root.getJSONArray("stations")
+        val aliases = root.optJSONObject("stationNameAliases")?.let { values ->
+            values.keys().asSequence().associateWith { code ->
+                val names = values.getJSONArray(code)
+                List(names.length()) { names.getString(it) }
+            }
+        }.orEmpty()
+        return StationCatalogData(
+            activeStations = parseStationRows(root.getJSONArray("stations")),
+            retiredStations = root.optJSONArray("retiredStations")?.let(::parseStationRows).orEmpty(),
+            retiredAt = root.optString("retiredAt").takeIf(String::isNotBlank)?.let(Instant::parse),
+            aliases = aliases
+        )
+    }
+
+    private fun parseStationRows(array: JSONArray): List<SeismicStation> {
         val parsed = ArrayList<SeismicStation>(array.length())
         for (i in 0 until array.length()) {
             val row = array.optJSONArray(i) ?: continue
@@ -288,8 +369,8 @@ object StationCatalog {
                 )
             }
         }.also {
-            require(it.size == 4_360) {
-                "Incomplete station-details resource: ${it.size}"
+            require(it.keys.containsAll(catalog?.byCode?.keys.orEmpty())) {
+                "Incomplete station-details resource"
             }
         }
         val reportingAreasJson = root.getJSONObject("reportingAreas")
@@ -342,19 +423,4 @@ object StationCatalog {
         )
     }
 
-    private fun publish(parsed: List<SeismicStation>) {
-        require(parsed.size >= 3_000) { "Incomplete station catalogue: ${parsed.size}" }
-        stations = parsed
-        byPrefAndName = parsed.associateBy { key(it.prefectureJa, it.nameJa) }
-        byCode = parsed.associateBy { it.code }
-        byName = parsed.associateBy { normalize(it.nameJa) }
-        loaded = true
-    }
-
-    private fun key(pref: String, name: String) = "${normalize(pref)}|${normalize(name)}"
-    private fun normalize(value: String): String = value
-        .replace("　", "")
-        .replace(" ", "")
-        .trim()
-        .lowercase(Locale.ROOT)
 }

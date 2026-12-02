@@ -1,4 +1,4 @@
-# Differentiate city reporting units
+﻿# Differentiate city reporting units
 
 ## Objective
 
@@ -149,18 +149,742 @@ will keep list and map labels consistent.
 
 ## Current unfinished point
 
-The complete audited 4,360-station English map and the first station-information
-card are active in the app. Placement research is paused. Results are recorded in
-`outputs/station-name-audit/station_metadata_sources.json` only:
+The active application catalogue contains 4,361 stations with English labels.
+The station-information card reads the saved placement records from
+[`station_metadata_sources.json`](../outputs/station-name-audit/station_metadata_sources.json)
+through the generated station details. Placement research is paused.
 
-- 3,734 stations have recorded exact published Japanese addresses. The
-  Yamanashi source-recovery qualification below still requires follow-up;
-  this count is not a fresh recertification of earlier sources.
-- 626 retain municipality-or-ward precision. Six of those also have a
-  source-supported facility identity but no verified published address. The
-  remaining 620 still need a facility or exact address.
+| Active placement status | Stations |
+| --- | ---: |
+| Exact published Japanese address | 4,262 |
+| Documented facility, exact address still open | 14 |
+| Locality only, facility or exact address still open | 85 |
+| **Total** | **4,361** |
 
-### Latest placement research checkpoint — 14 November 2026
+Of the 85 locality-only stations, 72 were already in the placement research
+queue and 13 entered it with the November catalogue update. The 13 retired
+records sit outside these totals. The Yamanashi source-recovery qualification
+below still requires follow-up.
+
+### November 18–19 catalogue update and 2 December placement checkpoint
+
+QuakeDeck `0.10.4-dev.7` (versionCode `256`) uses the 18 November 2026 JMA
+XML code tables and the changes effective 19 November at 12:00 JST. Tsuruga
+Chuo `1820220` is the one additional active station. Thirteen relocated
+stations received successor codes, with the old codes and their placement
+records retained for earlier reports. Hofu `3520601` was renamed to Hofu
+Kotobukicho under the same code and with the same City Hall address. Historical
+lookup accepts the former Japanese label. JMA's code-table entry `1336172`
+has no matching station on its published map and remains outside the active
+catalogue.
+[JMA code archive](https://xml.kishou.go.jp/jmaxml_20261118_Code.zip) · [JMA activation notice](https://xml.kishou.go.jp/20261019_jmaxml_info.pdf#page=3) · [JMA station map](https://www.jma.go.jp/jma/kishou/know/jishin/intens-st/index.html)
+
+| Retired code | Active code | Current placement status |
+| --- | --- | --- |
+| `0242530` | `0242531` | **Exact.** Kazamaura Village Hall, 青森県下北郡風間浦村大字易国間字古野44番地7. The village drawing marks the seismometer on the hall grounds. [Drawing](https://www.kazamaura.jp/cms/wp-content/uploads/2024/08/19b95989b651a9b7fb2ab28839084343.pdf#page=12) · [Published address](https://www.kazamaura.jp/?p=61554) |
+| `1320631` | `1320632` | Fuchu Miyanishicho. The installation contract lists the City Hall Hanare and three other work sites. The meter's site is unverified. |
+| `1621034` | `1621038` | Nanto Kitagawa. The transfer of civic functions to Kitagawa gives a lead. The meter's receiving site is unverified. |
+| `1920820` | `1920821` | Minami-Alps Ashiyasu Ashikura. NIED identifies the instrument as `YMN011`. The current site's numbered address is open. |
+| `1934630` | `1934633` | Ichikawamisato Ueno. The former Mitama branch property was offered for sale with subdivision planned. A town road separates the building and car park. The current meter site is open. [Assembly bulletin](https://www.town.ichikawamisato.yamanashi.jp/40administration/01assembly/files/R8_8_85.pdf#page=8) · [Committee minutes](https://www.town.ichikawamisato.yamanashi.jp/catetemp1/files/20260324_kaigiroku.pdf#page=5) |
+| `2323334` | `2323339` | Kiyosu Sukaguchi. The new West Building and the predecessor's South Building are separate. The receiving premises are open. |
+| `4120243` | `4120244` | Karatsu Ochi. Civic operations moved to the annex. The new meter's property is unverified. |
+| `4120933` | `4120934` | Ureshino Shimojuku Otsu. The replacement City Hall uses the previous civic address. The new meter site within or outside those grounds is unverified. |
+| `4132732` | `4132734` | Yoshinogari Mitagawa. The new consolidated town hall is a candidate. The fiscal 2026 budget funds relocation work without specifying this instrument's destination. [Budget](https://www.town.yoshinogari.lg.jp/material/files/group/6/R080100.pdf#page=145) |
+| `4132733` | `4132735` | Yoshinogari Higashisefuri. The former office and community center grounds are documented for the retired station. The successor's premises are open. |
+| `4520631` | `4520632` | Hyuga Togocho Yamage. Togo office services moved to Yamage Kanoto 273-1 before the JMA cutover. The meter's destination is open. |
+| `4520120` | `4520122` | Miyazaki Yoshimuracho. NIED records `MYZ013` moving on 6 August. The installation address following that move is open. |
+| `4622332` | `4622333` | Minamikyushu Chirancho Kori. The relocation award names only the city. The city hall and fire station are separate candidate properties. [Award](https://www.city.minamikyushu.lg.jp/material/files/group/4/keiyakukohyo_0807.pdf#page=25) |
+
+Tsuruga Chuo `1820220` is locality-only. The official network inventory
+identifies the instrument as `FKI007`. Its numbered site address is open.
+[Network inventory](https://www.jishin.go.jp/main/kansoku/kansoku26/strong_og_2026.html)
+
+The latest searches produced no additional verified placements. When research
+resumes, seek installation, commissioning, or inspection records that identify
+the physical destination. The 19 November 02:22 JST observations predate the
+cutover and refer to the outgoing codes. Their locations remain documented
+with the retired records.
+
+### Previous placement research checkpoint — 30 November 2026
+
+Mugegawa moved from locality-only to documented facility. Of 4,360 stations,
+4,286 now have a published facility address or a documented facility. Exact
+address coverage remains at 4,273. There are 13 documented facilities awaiting
+address verification and 74 locality-only records.
+
+- **Mugegawa (`2120533`).** Three observation maps place the station at the
+  southern approach to Mugegawa Branch Office. The city's hazard map
+  distinguishes the driveway and branch parking from the school grounds
+  across the road. The city publishes Hachiman 1446-1 for the office building.
+  The station's numbered installation property remains unverified.
+  [Mino observation map](https://www.j-risq.bosai.go.jp/report/mun/21207/R/20261108010451/0089/00001/R-20261108010451-0089-00001-GSI_OBS.png) · [Seki hazard map](https://www.city.seki.lg.jp/bousai/cmsfiles/contents/0000006/6497/hatiman2-2%28R4.2%29.pdf) · [Branch office address](https://www.city.seki.lg.jp/0000001051.html)
+- **Takane (`2120342`).** Takayama's 2025 intensity-network relocation contract
+  identifies Kamigahora as the work area. The January 2024 and November 2026
+  maps place the reporting marker near the former branch site at 428. The
+  contract summary leaves the equipment moved and its receiving site open.
+  [Public procurement search, case 598000002024412000002332](https://www.i-ppi.jp/IPPI/SearchServices/Web/Search/Search.aspx?tab=4) · [January 2024 map](https://www.j-risq.bosai.go.jp/report/mun/20432/R/20240101161631/0130/00001/R-20240101161631-0130-00001-GSI_OBS.png) · [November 2026 map](https://www.j-risq.bosai.go.jp/report/mun/20432/R/20261108010451/0089/00001/R-20261108010451-0089-00001-GSI_OBS.png)
+- **Hirukawa (`2120639`) and Yamaguchi (`2120640`).** JMA documents both 2011
+  relocations. The observation maps preserve each station's later position at
+  the published scale. The Hirukawa maps span the office fire and closure.
+  The Yamaguchi meter move predates the 2014 consolidation of the office and
+  community center. The precise host properties remain open.
+  [JMA relocation notice](https://web.archive.org/web/20240705012918id_/https://xml.kishou.go.jp/20110412_jmaxml_info_2.pdf#page=9) · [Hirukawa city notice](https://www.city.nakatsugawa.lg.jp/material/files/group/6/20230516PR_hirukawasougoujimusyokasaitaiou.pdf) · [Yamaguchi office history](https://www.city.nakatsugawa.lg.jp/soshikikarasagasu/yamaguchi/local/1152.html)
+
+Next, seek the installation plan or meter inventory for the Mugegawa approach
+and the Takane contract's receiving site. For Hirukawa and Yamaguchi, seek the
+2011 relocation site schedules to identify the individual properties.
+
+The station JSON is an uncommitted local change on `main` at `3ce1169`.
+Checkpoint SHA-256
+`4B0EB28C3EBFAA7A5810FD57FD77E06677D44170DFEE12AA09637242D07F3E59`.
+
+### Previous placement research checkpoint — 30 November 2026
+
+Hanawa moved from locality-only to documented facility. Coverage is now
+4,273 published addresses, 12 documented facilities awaiting an exact address,
+and 75 locality-only records. A total of 4,285 of 4,360 stations have either a
+published address or a documented facility.
+
+- **Hanawa (`1021230`).** The observation maps place the meter near the boundary
+  between the museum grounds and the nursery. The nursery architect confirms the
+  nursery occupies the former schoolyard, supporting **Former Hanawa Elementary
+  School Grounds** across the mapped area. The museum uses Hanawa 191 and the
+  nursery uses Hanawa 215. The site drawings do not identify the meter, so its
+  numbered address is still open.
+  [Nursery architect](https://www.maa.jp/%E3%81%A1%E3%81%88%E3%81%AE%E3%81%BF%E4%BF%9D%E8%82%B2%E5%9C%92) · [Museum grounds tender drawings](https://portal.g-cals.e-gunma.lg.jp/ebia/servlet/f?file_no=00000000000001083995#page=1)
+- **Fujikoto (`0534631`).** The predecessor and current reporting markers align
+  at the published map scale across the code change. The installation property
+  is still open.
+  [September 2017 map](https://www.j-risq.bosai.go.jp/report/mun/05202/R/20170927052241/0110/00001/R-20170927052241-0110-00001-GSI_OBS.png) · [January 2018 map](https://www.j-risq.bosai.go.jp/report/mun/05202/R/20180124195151/0098/00001/R-20180124195151-0098-00001-GSI_OBS.png)
+- **Wada (`1223439`) and Benjo (`4061033`).** The Wada comparison favors the
+  civic center parking near the railway boundary. JMA confirms that Benjo moved
+  in 2011, but the maps cannot distinguish the old and new lots.
+  [Wada site plan](https://www.ktr.mlit.go.jp/chiba/pdf/12101001.pdf#page=2) · [Benjo relocation notice](https://web.archive.org/web/20240705070955id_/https://xml.kishou.go.jp/20110420_jmaxml_info_1.pdf#page=8)
+- **Other saved source notes.** `0821540`, `1021232`, `1036631`, `1038330`,
+  `1042431`, `2120234`, `2120340`, `2620231`, `2820935`, `2820937`, `2822231`,
+  `2850130`, `4022737`, `4120237`, `4138731`, `4420932`, `4421336`, `4543130`,
+  `4720731`, `4735433`, and `4735630`. These notes refine the evidence without
+  changing those stations' placement categories.
+
+Next, seek Hanawa's installation or maintenance record to distinguish 191 from
+215. For Wada and Benjo, seek the installation layout or receiving-site record.
+
+The station JSON is an uncommitted local change on `main` at `3ce1169`.
+Checkpoint SHA-256
+`AB49E7CB679C6B36C225DEEC0CF2A069C5C22DA5D2F56ED96465BC2FB0DB909F`.
+
+### Previous placement research checkpoint — 29 November 2026
+
+Since the previous workstream update, new source notes were saved for 15
+stations. Coverage stands at 4,273 with a published facility address, 11 with a
+documented facility awaiting address verification, and 76 with locality only.
+In total, 4,284 of 4,360 have a published address or a documented facility.
+
+- **Happo (`0534932`).** The current series started six days after the new town
+  hall opened. The observation maps span both sides of the adjacent stream,
+  leaving the host property open.
+  [Town opening bulletin](https://www.town.happo.lg.jp/uploads/public/archive_0000000636_00/004_2009_10_2_3.pdf) · [Public parcel dataset](https://www.geospatial.jp/ckan/dataset/aigid-moj-05349)
+- **Hagiwara (`2122034`).** The June 2017 map still shows the earlier position
+  after the reporting code changed. The December map places the newer marker
+  southwest of Seiun Hall. Seek the receiving site's installation record.
+  [June observation](https://www.j-risq.bosai.go.jp/report/mun/21220/R/20170625070229/0077/00001/R-20170625070229-0077-00001-GSI_OBS.png) · [December observation](https://www.j-risq.bosai.go.jp/report/mun/21220/R/20171206001402/0058/00001/R-20171206001402-0058-00001-GSI_OBS.png)
+- **Higashitsukumi (`2140136`).** JMA records a physical relocation. The current
+  series began on the opening date of the replacement Kuze office. The mapped
+  position still spans candidate properties on both sides of Route 303. Seek
+  the installation schedule or a plan showing the instrument.
+  [JMA relocation notice](https://xml.kishou.go.jp/20180613_jmaxml_info.pdf#page=3) · [Office opening bulletin](https://www.jaibigawa.or.jp/lsc/upfile/magazine/00/20/20_1_file.pdf)
+- **Iwayamachi (`0521039`).** Three observation maps place the marker around the
+  strip between the road and railway northwest of Ouchi General Branch. The
+  visible parcel dataset leaves that strip without a numbered polygon. Seek
+  the 2016 municipal installation or property-use record.
+  [Observation map](https://www.j-risq.bosai.go.jp/report/mun/05210/R/20260701210851/0103/00001/R-20260701210851-0103-00001-GSI_OBS.png) · [Branch office listing](https://www.city.yurihonjo.lg.jp/shisetsu/1002005/1005602/1006191.html)
+- **Other saved source notes.** `0521035`, `0521240`, `0854631`, `2121833`,
+  `2122031`, `2850130`, `4120241`, `4120243`, `4735332`, `4735433`,
+  and `4736130`.
+
+**Follow-up leads.** At Nakago (`0821540`), the city calls the Genki Station
+entrance-side parking part of the multipurpose hall grounds. Several observation
+maps favor that area. Seek the meter installation drawing to confirm the numbered
+lot. At Maizuru (`2620231`), JMA records a physical move on 12 May 2011. The
+Building Research Institute documents its own instrument at City Hall. Seek the
+Kyoto Prefecture move record for the reporting station's specific premises.
+[City parking designation](https://www.city.kitaibaraki.lg.jp/docs/2023010500016/) · [JMA move notice](https://web.archive.org/web/20240705012918id_/https://xml.kishou.go.jp/20110412_jmaxml_info_2.pdf#page=9) · [Building Research Institute station table](https://www.kenken.go.jp/japanese/contents/publications/data/135/135_06.pdf)
+
+The station JSON is an uncommitted local change on `main` at `3ce1169`.
+Checkpoint SHA-256
+`6F1E167E70AD21727D9F254E2F779DD4B6B3F7CB4B115DA09FF52D5C22D36FD4`.
+
+### Previous placement research checkpoint — 29 November 2026
+
+Two stations gained published facility addresses. Shimojishima Airport moved
+from facility-only to published-address coverage, and Miyagawa moved from
+locality-only to published-address coverage. The saved totals moved from
+4,271 / 12 / 77 to 4,273 / 11 / 76. Together, 4,284 of 4,360 stations have a
+published address or a documented facility.
+
+- **Shimojishima Airport (4721439).** The station is on the Airport Management
+  Office grounds, 沖縄県宮古島市伊良部字佐和田1739-4. City relocation records and
+  subsequent observation maps support the operations compound. The Civil
+  Aviation Bureau publishes this address for both management buildings there.
+  [Council minutes](https://www.city.miyakojima.lg.jp/gyosei/gikai/files/syuuseui.pdf#page=24) · [Civil Aviation Bureau notice](https://www.cab.mlit.go.jp/wcab/file/pdf/b83940591e25f18a4e82e4b2939d4e34ead96f99.pdf#page=4)
+- **Miyagawa (2121735).** The station is on the Miyagawa Development Office
+  and Community Center grounds, 岐阜県飛騨市宮川町林50番地1. Reporting series
+  changed on the same days as the office's temporary move in 2014 and its
+  reopening in 2016. The city publishes the current grounds address.
+  [Hida facility listing](https://www.city.hida.gifu.jp/map/s008.html) · [Reporting catalogue](https://www.data.jma.go.jp/eqev/data/bulletin/data/shindo/code_p.zip)
+
+The exact meter locations within both facilities remain open. Source notes
+for Tarama (4737530), Yobuko (4120241), and Ishigaki Maezato (4720731) were
+updated. Their host facilities still need verification.
+
+### Previous placement research checkpoint — 29 November 2026
+
+Since the previous workstream update, the saved totals went from 4,260
+published addresses, 11 facility-only records, and 89 locality-only records
+to 4,271, 12, and 77 respectively. The latest batch added the Kakihara
+address and documented the Aogaki host grounds. Together, 4,283 of 4,360
+stations now have a published address or a documented facility.
+
+- **Yufu Shonai Kakihara (4421335).** The saved host is Yufu City Hall
+  Grounds. A study lists the reporting site at the same address the city
+  publishes for the campus, 大分県由布市庄内町柿原302番地. The current observation
+  maps and city site plan support the campus placement. The meter's precise
+  position and individual lot remain open.
+  [Seismic study](https://jishin.go.jp/main/chousakenkyuu/beppu_haneyama/h28/26_28Report_Chap3_3.pdf#page=84) · [City Hall guide](https://www.city.yufu.oita.jp/siseijouhou/sisetu/sisetu_cate1/tyousya_annai) · [Campus site plan](https://www.city.yufu.oita.jp/wp-content/uploads/2014/12/tyousyazoukaisyu.pdf#page=5)
+- **Aogaki (2822332).** Archived and current observations support the
+  Aogaki Community Center Grounds near its rear parking area. Some marker
+  estimates reach the public riverside path, so the meter's exact address
+  remains open.
+  [2000 observation](https://www.j-risq.bosai.go.jp/report/mun/28223/R/20001006133006/0001/00001/R-20001006133006-0001-00001-GSI_OBS.png) · [2022 observation](https://www.j-risq.bosai.go.jp/report/mun/28223/R/20220311175941/0033/00001/R-20220311175941-0033-00001-GSI_OBS.png) · [Tamba parking notice](https://www.city.tamba.lg.jp/kurashi/gomi/7335.html)
+- **Earlier leads resolved since the previous update.** Sumiyoshi (2810130)
+  has a saved address at the elementary school grounds, 兵庫県神戸市東灘区住吉東町四丁目1番31号.
+  Kitaibaraki (0821540) has a saved host at Nakago Multipurpose Hall Grounds.
+  The city's directory and ordinance give conflicting lot numbers for the
+  hall, so that address remains open.
+- **Next checks.** Seek the original installation or maintenance site
+  schedule for Tonaki (4735630) and Tarama (4737530). Their saved map
+  estimates still span neighboring lots. For Kitaibaraki, seek the meter
+  installation drawing or a site inventory that can settle the hall's lot
+  number. For Aogaki, look for a site drawing or meter maintenance record
+  that distinguishes the appointed meter site from the adjoining path.
+
+### Previous placement research checkpoint — 29 November 2026
+
+Three stations with documented facilities gained published addresses. The
+saved totals moved from 4,257 / 14 / 89 to 4,260 / 11 / 89. The 89
+locality-only stations still need a facility or address.
+
+- **Makabe `0823134`.** The saved locality is Makabecho Ta (Nabeya).
+  The shrine parcel and nearby school approach remain possible, so
+  the facility and address fields are open.
+- **Ochi `4120243`.** The saved facility is Ochi Civic Center Grounds.
+  The reporting-code change in July 2024 preceded the office transfer from
+  2055-1 to 2055-5 in 2025. The meter lot remains open.
+- **Leads pending at this checkpoint.** Review Kitaibaraki's September 2017 council minutes,
+  which name the Nakago Multipurpose Hall grounds for the meter
+  (`0821540`). Recheck the lot numbers before assigning an address.
+  In Kobe, compare Sumiyoshi `2810130` with the city survey of the
+  elementary-school boundary and adjacent former school lot. These
+  findings are pending in the station JSON and excluded from the saved totals.
+  [Kitaibaraki council minutes](https://ssp.kaigiroku.net/tenant/kitaibaraki/MinuteView.html?council_id=22&schedule_id=2&minute_id=319&tab=plain) · [Kobe site survey](https://www.city.kobe.lg.jp/documents/86403/20260902132301.pdf)
+
+### Previous placement research checkpoint — 29 November 2026
+
+One station gained a published facility address, moving the saved totals
+from 4,256 / 14 / 90 to 4,257 / 14 / 89.
+
+- **Yumesaki `2820131`.** Observation maps place the marker around the
+  south car park and entrance of Yumesaki Office. Himeji publishes the shared
+  civic grounds address as 兵庫県姫路市夢前町前之庄2160番地. The instrument parcel
+  remains unverified.
+  [Yumesaki observation map](https://www.j-risq.bosai.go.jp/report/mun/28201/R/20260502182901/0091/00001/R-20260502182901-0091-00001-GSI_OBS.png) · [Himeji facility directory](https://www.city.himeji.lg.jp/shisei/0000007116.html) · [Himeji car park description](https://www.city.himeji.lg.jp/anzen/0000003997.html)
+- **Hirukawa `2120639`.** November observation maps place the marker near the
+  Hirukawa General Office west car park. The estimates span the lot and its
+  road approach, so the record retains locality precision.
+  [Hirukawa observation map](https://www.j-risq.bosai.go.jp/report/mun/21206/R/20261108010451/0089/00001/R-20261108010451-0089-00001-GSI_OBS.png) · [Nakatsugawa car park record](https://www.city.nakatsugawa.lg.jp/soshikikarasagasu/hirukawa/local/1247.html)
+- **Still open.** Kitanagano `0521233` was narrowed to Chabatake. Historical
+  and current maps agree at their published scale for Jinguji `0521240` and
+  Ogita `0520431`. Current observations for Ieshima Maura `2820137` point to
+  the southwestern headland near the marine center. These four records still
+  need a host facility or published address.
+  [Daisen civic area plan](https://www.city.daisen.lg.jp/archive/p20241001125445) · [Jinguji 2017 observation map](https://www.j-risq.bosai.go.jp/report/mun/05212/R/20170908222331/0059/00001/R-20170908222331-0059-00001-GSI_OBS.png) · [Ogita 2017 observation map](https://www.j-risq.bosai.go.jp/report/mun/05204/R/20170908222331/0059/00001/R-20170908222331-0059-00001-GSI_OBS.png) · [Ieshima observation map](https://www.j-risq.bosai.go.jp/report/mun/28201/R/20260106101901/0117/00001/R-20260106101901-0117-00001-GSI_OBS.png)
+
+### Earlier placement research checkpoint — 29 November 2026
+
+Since the preceding checkpoint, four stations gained a published facility
+address and four gained a documented facility. Makabe returned to locality
+precision after the school grounds assignment was rechecked. The saved totals
+moved from 4,252 / 12 / 96 to 4,256 / 14 / 90.
+
+| Station | Documented facility | Published Japanese address |
+| --- | --- | --- |
+| `0920635` | Ashio Administrative Center Grounds | 栃木県日光市足尾町通洞8番2号 |
+| `4622332` | Former Minamikyushu City Hall Chiran Office Grounds | 鹿児島県南九州市知覧町郡6204番地 |
+| `4120933` | Former Ureshino City Hall Grounds | 佐賀県嬉野市嬉野町大字下宿乙1185番地 |
+| `4132732` | Former Yoshinogari Town Mitagawa Office Grounds | 佐賀県神埼郡吉野ヶ里町吉田321番地2 |
+
+- The Ashio handover and observation map place the meter in the administrative
+  center forecourt. The Chiran, Ureshino and Mitagawa addresses apply to
+  historical reporting codes. Their successors `4622333`, `4120934` and
+  `4132734` still need site verification.
+  [Nikko facility directory](https://www.city.nikko.lg.jp/city_nikko/shisetsu/1/5928.html) · [Chiran property record](https://www.city.minamikyushu.lg.jp/material/files/group/5/jissiyouryouatoti.pdf) · [Ureshino ordinance](https://www1.g-reiki.net/city.ureshino/reiki_honbun/r277RG00000002.html) · [Mitagawa site plan](https://www.town.yoshinogari.lg.jp/material/files/group/48/bessatsu_keikaku.pdf) · [JMA reporting-code changes](https://xml.kishou.go.jp/20261019_jmaxml_info.pdf#page=3)
+- The newly documented facilities awaiting an exact address are Maizuru City
+  Hall and City Commemoration Hall `2620231`, Nanayama Civic Center `4120237`,
+  former Higashisefuri Office and Community Center `4132733`, and Genkai
+  Town Hall `4138731`.
+  [Maizuru site plan](https://www.city.maizuru.kyoto.jp/cmsfiles/contents/0000008/8823/sankou_11_denki.pdf#page=8) · [Nanayama observation map](https://www.j-risq.bosai.go.jp/report/mun/40230/R/20260817063731/0006/00001/R-20260817063731-0006-00001-GSI_OBS.png) · [Higashisefuri observation map](https://www.j-risq.bosai.go.jp/report/mun/41327/R/20261119022231/0071/00001/R-20261119022231-0071-00001-GSI_OBS.png) · [Genkai project plan](https://www.town.genkai.lg.jp/uploaded/attachment/7773.pdf#page=8)
+- **Makabe `0823134`.** Six recalibrated views place marker centers on Tamura
+  Shrine's parcel in Makabecho Ta. The uncertainty reaches the road, so the
+  station record retains the locality and leaves the premises open.
+  [Sakuragawa observation map](https://www.j-risq.bosai.go.jp/report/mun/08231/R/20260401100641/0066/00001/R-20260401100641-0066-00001-GSI_OBS.png)
+- **Open sites.** The Sumiyoshi `2810130` evidence favors the elementary
+  school grounds, but the observation uncertainty overlaps the adjoining
+  cleared parcel. In Gifu, the 2010 inspection documents car parks at Motosu
+  Neo `2121833` and Ibigawa Nishiyokoyama `2140133`. Recent maps do not
+  establish the current host property for either meter. Ochi `4120243` retains
+  the former civic-center grounds, with the individual lot open. Karatsu
+  documents separate old and new access and parking during demolition.
+  [Sumiyoshi parcel survey](https://www.city.kobe.lg.jp/documents/86403/20260902132301.pdf) · [Gifu inspection](https://www.jma.go.jp/jma/press/1003/30b/sindokei_hyouka_20100330.pdf#page=7) · [Ochi demolition notice](https://www.city.karatsu.lg.jp/page/50447.html)
+
+### Previous placement research checkpoint — 29 November 2026
+
+Since the previous checkpoint, three locality-only records gained published
+facility addresses and two gained documented facilities. The remaining
+locality-only count fell from 101 to 96.
+
+| Station | Documented facility | Published Japanese address |
+| --- | --- | --- |
+| `2920734` | Gojo City Hall Grounds | 奈良県五條市岡口1丁目3番1号 |
+| `2520340` | Nagahama City Hall Grounds | 滋賀県長浜市八幡東町632番地 |
+| `2150130` | Sakahogi Elementary School Grounds | 岐阜県加茂郡坂祝町取組35番地2 |
+
+- The meteorological observatory confirms that Gojo's meter moved with City
+  Hall. Three observation maps place Nagahama's marker on the west side of
+  City Hall grounds. Three map views place Sakahogi's marker on the school
+  side of the road. [Gojo relocation record](https://www.data.jma.go.jp/nara/jisin/pdf_files/j2112.pdf#page=6) · [Nagahama site plan](https://www.city.nagahama.lg.jp/cmsfiles/contents/0000000/438/n1501-3.pdf) · [Sakahogi observation map](https://www.j-risq.bosai.go.jp/report/mun/21501/R/20260502182901/0091/00001/R-20260502182901-0091-00001-GSI_OBS.png)
+- **Ochi `4120243`.** Karatsu council minutes and observation maps support
+  Ochi Civic Center Grounds. The map estimates straddle two lots. The receiving
+  site for successor `4120244` still needs confirmation.
+  [Observation map](https://www.j-risq.bosai.go.jp/report/mun/41202/R/20251125180131/0064/00001/R-20251125180131-0064-00001-GSI_OBS.png) · [Municipal site plan](https://www.city.karatsu.lg.jp/uploaded/attachment/26657.pdf)
+- **Kobe Fujiwaradaiminamimachi `2810931`.** Four calibrated observation-map
+  views support Fujiwaradai Elementary School Grounds. The marker is close
+  enough to the street boundary that the exact address remains open.
+  [Kobe Kita Ward observation map](https://www.j-risq.bosai.go.jp/report/mun/28109/R/20260502182901/0091/00001/R-20260502182901-0091-00001-GSI_OBS.png) · [Kobe City school listing](https://www.city.kobe.lg.jp/child/school/area/kouku/itiran/1533.html)
+
+### Previous placement research checkpoint — 28 November 2026
+
+Five stations gained published facility addresses since the previous workstream
+update, and one gained a documented facility. Awaji Iwaya returned to
+locality-level coverage.
+
+| Station | Documented facility | Published Japanese address |
+| --- | --- | --- |
+| `4721031` | Minamihama Park Civic Plaza, Itoman | 沖縄県糸満市潮崎町1丁目1番2 |
+| `4730330` | Higashi Village Office Grounds | 沖縄県国頭郡東村字平良804番地 |
+| `0534834` | Kotooka Regional Center Grounds, Mitane | 秋田県山本郡三種町鹿渡字東二本柳29番地3 |
+| `2820145` | Shikama Fire Station Shirahama Branch Grounds, Himeji | 兵庫県姫路市白浜町甲840番地5 |
+| `0821034` | Chiyokawa Community Center Grounds, Shimotsuma | 茨城県下妻市鬼怒230番地 |
+
+- Itoman's observation maps place the marker on the civic plaza. Higashi's
+  maps place it within the village office parking loop. Mitane's relocation
+  schedule and observation maps support the regional center grounds.
+  [Itoman park ordinance](https://www1.g-reiki.net/itoman/reiki_honbun/q910RG00000793.html?id=j26_k1) · [Higashi road plan](https://www.vill.higashi.okinawa.jp/material/files/group/6/higashivill-mudenntyuuka.pdf#page=19) · [Mitane relocation schedule](https://www.town.mitane.akita.jp/material/files/group/3/86.pdf#page=9)
+- Himeji's observation maps favor the fire branch over the neighboring high-rise,
+  which shares the address. Shimotsuma's published predecessor address, city
+  parcel plan, and observation maps across the 2024 relocation support the
+  community center grounds. The precise mounting points remain open.
+  [Himeji observation map](https://www.j-risq.bosai.go.jp/report/mun/28229/R/20260325203122/0087/00001/R-20260325203122-0087-00001-GSI_OBS.png) · [Shimotsuma parcel plan](https://www.city.shimotsuma.lg.jp/data/doc/1521164173_doc_154_0.pdf#page=9)
+- **Sakai Asahimachi `0854631`.** The University of Tokyo identifies Bando Fire
+  Station Sakai Branch as the host, and the archived waveform matches JMA's
+  record. The current map estimates span neighboring parcels, so the exact
+  address remains open. [University of Tokyo report](https://www.eri.u-tokyo.ac.jp/shuto/report/H23/3.4.3.pdf#page=11) · [JMA waveform](https://www.data.jma.go.jp/eqev/data/kyoshin/jishin/110311_tohokuchiho-taiheiyouoki/data/L3111446_58082.csv)
+- **Awaji Iwaya `2822634`.** The city's parcel map places the observation
+  marker west of the school property. The nearby childcare site remains a
+  candidate. [Awaji parcel map](https://www.city.awaji.lg.jp/soshiki/zeimu/46858.html)
+- The JSON also retains current-site evidence for Namegata Aso `0823333`,
+  Kyotamba Komo `2640733`, and Fukuchi Benjo `4061033`. The Aso evidence
+  confirms the predecessor at City Hall. The Komo observation maps place the
+  marker north of the town hall and its proposed meter site. The Benjo maps
+  place the marker across the road from the former Hojo Town Hall. All three
+  current facilities and addresses remain open.
+
+### Previous placement research checkpoint — 28 November 2026
+
+Four saved records gained published facility addresses. Sano Kuzuu advanced
+from locality-level coverage. The other three already had documented facilities.
+
+| Station | Documented facility | Published Japanese address |
+| --- | --- | --- |
+| `0920434` | Kuzuu Cultural Center Grounds, Sano | 栃木県佐野市葛生東一丁目11番15号 |
+| `0822535` | Hitachiomiya City Miwa Regional Center Grounds | 茨城県常陸大宮市高部5281番地の1、5278番地 |
+| `4640434` | Ikarajima Community Center Grounds, Nagashima | 鹿児島県出水郡長島町鷹巣5706番地1 |
+| `4640431` | Former Shishijima Community Center Grounds, Nagashima | 鹿児島県出水郡長島町獅子島689番地8 |
+
+- Sano’s survey plan and current observation maps distinguish the cultural
+  center grounds from the former branch office. The city facility list
+  publishes 1-11-15. Miwa’s ordinance publishes both lots as the center’s
+  address, and the council’s budget review documents the meter wiring during
+  the annex relocation. The meter’s individual lot remains open.
+  [Sano survey plan](https://www.city.sano.lg.jp/material/files/group/105/K3.pdf#page=1) · [Sano facility list](https://www.city.sano.lg.jp/material/files/group/18/050818b0301.pdf#page=5) · [Miwa ordinance](https://www.city.hitachiomiya.lg.jp/reiki_int/reiki_honbun/r064RG00001541.html?id=b0) · [Miwa budget review](https://www.city.hitachiomiya.lg.jp/data/doc/1557205604_doc_75_0.pdf#page=8)
+- Kagoshima’s maintenance schedules name both Nagashima sensor sites. The town
+  publishes Ikarajima’s facility address. Shishijima’s site is on the former
+  community center grounds, where the 2026 observation maps, aerials, demolition
+  record and official shelter register support 689-8. The source notes retain
+  the distinction between the published grounds and the meter mounting points.
+  [Kagoshima FY2026 maintenance schedule](https://www.kkj.go.jp/d/?A=a2Fnb3NoaW1hL2thZ29zaGltYV9wcmVmLzIwMjYvMjAyNjAzMDZfMDA4MjZfMDIucGRmCg%3D%3D&L=ja) · [Nagashima shelter list](https://www.town.nagashima.lg.jp/wp-content/uploads/2025/02/R0612_%E6%8C%87%E5%AE%9A%E9%81%BF%E9%9B%A3%E6%89%80.pdf) · [GSI shelter register](https://hinanmap.gsi.go.jp/hinanjocp/defaultFtpData/csv/mergeFromCity_1.csv)
+- Additional evidence is saved for Yabu Hirotani `2822231`, Awaji Iwaya
+  `2822634`, Toho Hoshuyama `4044831`, Karatsu Hizen `4120240`, Sakuragawa
+  Makabe `0823134`, Shimotsuma Kinu `0821034` and Mitane Kado `0534834`.
+  Their placement totals are unaffected.
+
+### Previous placement research checkpoint — 28 November 2026
+
+Four stations gained exact published facility addresses. Two already had
+documented facilities. Five other stations gained documented facilities, which
+brings facility-only coverage from 13 to 16 and locality-only coverage from
+111 to 104. The published addresses below identify the host grounds.
+
+| Station | Documented facility | Published Japanese address |
+| --- | --- | --- |
+| `4420135` | Ōita City Notsuharu Citizens’ Center and Branch Office Grounds | 大分県大分市大字野津原800番地 |
+| `0822735` | Niginari Flood Control Warehouse Grounds, Chikusei | 茨城県筑西市二木成823番地2 |
+| `3321538` | Mimasaka City Hall Grounds | 岡山県美作市美来1番地 |
+| `2822334` | Ichijima Branch Office and Gymnasium Grounds, Tamba | 兵庫県丹波市市島町上田448番地1 |
+| `4730330` | Higashi Village Office Grounds | Open |
+| `0821034` | Chiyokawa Community Center and Green Park Grounds, Shimotsuma | Open |
+| `0823134` | Former Makabe Elementary School and Makabe Second Gymnasium Grounds, Sakuragawa | Open |
+| `0821540` | Nakago Multipurpose Hall and Community Care Center Grounds, Kitaibaraki | Open |
+| `1042431` | Naganohara Town Hall and Community Center Western Approach | Open |
+
+- Two prefectural network surveys and the city directory identify the
+  Notsuharu branch at 800. Chikusei’s facility inventory identifies the former
+  tax-office grounds at 823-2, where current observations place the Niginari
+  station. [Notsuharu network survey](https://www.jishin.go.jp/main/chousakenkyuu/beppu_haneyama/h27/27Report_Chap3_3.pdf#page=53) · [Chikusei facility inventory](https://www.city.chikusei.lg.jp/data/doc/1770096035_doc_363_0.pdf#page=6)
+- Current observations and the city design drawing place Mimasaka’s station on
+  the Mirai 1 parcel. Tamba’s demolition plan directs the contractor to retain
+  the Ichijima meter, and completion aerials show an enclosure consistent with
+  the meter location on the same grounds. [Mimasaka design drawing](https://www.city.mimasaka.lg.jp/material/files/group/6/kihonnsekkeigaiyou.pdf#page=5) · [Tamba retention drawing](https://www.city.tamba.lg.jp/material/files/group/47/75215.pdf#page=5) · [Contractor completion photos](https://yoshizumi.co.jp/news/detail.php?id=13339)
+- At Naganohara the current observations converge on the west approach. The
+  town records separate lots for the access road and the town hall. The exact
+  meter address remains open. [Town relocation bulletin](https://www.town.naganohara.gunma.jp/www/contents/1555982865337/files/kouhou3012.pdf) · [Land acquisition minutes](https://www.town.naganohara.gunma.jp/www/contents/1565154378519/files/H3003_T.pdf)
+- New and historical observation maps corroborate Date Maekawara `0721336`
+  on the branch office grounds before and after reconstruction. Misato Nango
+  `4543130`, Sayo `2850130` and Shimojishima Airport `4721439` have stronger
+  site evidence but still need exact addresses. At Shimojishima, the observations
+  converge on the airport operations compound and adjacent records use both
+  Sawada 1739 and 1739-4. [Date post-changeover observation](https://www.j-risq.bosai.go.jp/report/mun/07213/R/20241126133151/0073/00001/R-20241126133151-0073-00001-GSI_OBS.png) · [Misato parking record](https://www.pref.miyazaki.lg.jp/shinrin-keiei/kense/chotatsu/20250613085029.html) · [Shimojishima airport plan](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/041/922/02_02_appendices_informationpackage.pdf#page=23)
+
+### Previous placement research checkpoint — 28 November 2026
+
+Five stations gained published facility addresses. Chubu Park and Kami
+Community Plaza already had documented facilities. The other three moved
+from locality-only to exact-address coverage. Misato Nango moved from
+locality-only to facility-only, reducing the locality-only total by four.
+
+| Station | Documented facility | Published Japanese address |
+| --- | --- | --- |
+| `0520333` | Omori Regional Office Grounds, Yokote | 秋田県横手市大森町字大中島268番地 |
+| `2822933` | Chubu Park, Tatsuno | 兵庫県たつの市御津町苅屋399番地1 |
+| `2836533` | Kami Community Plaza Grounds, Taka | 兵庫県多可郡多可町加美区豊部250番地 |
+| `4520631` | Former Togo General Branch Office Grounds, Hyuga | 宮崎県日向市東郷町山陰丙1374番地 |
+| `4520930` | Ebino City Hall Grounds | 宮崎県えびの市大字栗下1292番地 |
+| `4543130` | Misato Town Nango Branch Office Grounds | Open |
+
+- Yokote's observations put the meter in the office forecourt. The prefecture
+  publishes number 268 for that parking frontage. The individual meter parcel
+  remains unverified. [Prefectural site list](https://www.pref.akita.lg.jp/uploads/public/archive_0000093580_00/03%E6%A8%AA%E6%89%8B%E5%B8%82.pdf#page=3)
+- Tatsuno and Taka's municipal records and current observation maps support
+  the published grounds addresses. [Tatsuno facility register](https://www.city.tatsuno.lg.jp/material/files/group/4/00r7all.pdf) · [Taka site list](https://www.town.taka.lg.jp/files/user/pdf/%E3%83%9D%E3%82%B9%E3%82%BF%E3%83%BC%E6%8E%B2%E7%A4%BA%E5%A0%B4%E8%A8%AD%E7%BD%AE%E5%A0%B4%E6%89%80%E4%B8%80%E8%A6%A7%E8%A1%A8%EF%BC%88%E5%A4%9A%E5%8F%AF%E7%94%BA%EF%BC%89.pdf#page=5)
+- Hyuga's address is the last documented site of `4520631` before the
+  19 November handover. The receiving location for `4520632` remains open.
+  At Misato Nango, the observations bracket the branch frontage across two
+  cadastral lots. A site plan or installation record is needed to settle the
+  address. [JMA handover notice](https://xml.kishou.go.jp/20261019_jmaxml_info.pdf) · [JMA weekly bulletin](https://www.data.jma.go.jp/eqev/data/gaikyo/weekly/zenkoku/zenkoku20261120_47.pdf#page=5) · [Misato observation map](https://www.j-risq.bosai.go.jp/report/mun/45431/R/20260728162724/0146/00001/R-20260728162724-0146-00001-GSI_OBS.png)
+- Additional evidence was saved for Tenno `0521133`, Fujikoto `0534631`,
+  Niginari `0822735`, Aso `0823333`, Sakai Asahimachi `0854631`, and
+  two Kitakyushu stations `4010330` and `4010731`. Facility and address fields
+  remain open for those seven records at this checkpoint.
+
+### Previous placement research checkpoint — 28 November 2026
+
+Since the previous workstream update, six stations gained exact published
+addresses and three gained documented facilities. Locality-only records
+fell from 124 to 115.
+
+| Station | Documented facility | Published Japanese address |
+| --- | --- | --- |
+| `1124630` | Shiraoka City Hall Grounds | 埼玉県白岡市千駄野432番地 |
+| `1320433` | Mitaka Central Disaster Prevention Park East Plaza | 東京都三鷹市新川六丁目37番1号 |
+| `1942232` | Yamayuri Center Grounds, Dōshi | 山梨県南都留郡道志村釜之前8990番地1 |
+| `2836534` | Yachiyo Community Plaza Grounds | 兵庫県多可郡多可町八千代区中野間650番地1 |
+| `2836535` | Taka Town Hall Grounds | 兵庫県多可郡多可町中区中村町123番地 |
+| `2850131` | Sayo Town Nanko Branch Office Grounds | 兵庫県佐用郡佐用町下徳久1004番地1 |
+| `2822933` | Chubu Park, Tatsuno | Open |
+| `2836533` | Kami Community Plaza and Gymnasium Grounds, Taka | Open |
+| `2850130` | Sayo Town Hall and Health Center Grounds | Open |
+
+- Post-restoration observations and the city premises plan place Shiraoka at
+  the City Hall grounds. Named June 2026 reporting and the current observation
+  maps place Dōshi at Yamayuri Center after the reporting relocation. The
+  village ordinance gives the center's address.
+  [Shiraoka premises plan](https://www.city.shiraoka.lg.jp/material/files/group/44/bessi2annnai2.pdf) · [Kōfu observatory report](https://www.data.jma.go.jp/kofu/image/jishin/eq638_2606.pdf#page=12) · [Dōshi facility ordinance](https://www1.g-reiki.net/doshi/reiki_honbun/e655RG00000339.html)
+- Sayo's disaster plan and cadastral map support the Nanko Branch address.
+  For station `2850130`, the town's site plan confirms the connected Town Hall
+  and Health Center grounds. The meter's lot remains unverified between
+  the two separately addressed buildings.
+  [Sayo disaster plan annex](https://www.town.sayo.lg.jp/cms-sypher/open_imgs/info/0000028134.pdf) · [Town Hall and Health Center site plan](https://www.town.sayo.lg.jp/link/chousha/zumen.pdf)
+- The JSON records narrower locality or relocation evidence for additional
+  stations, including Kawabe Nakakawabe `2150331`, Hirokawa Niishiro
+  `4054431`, and Kama Kamiyamada `4022737`. Their host facilities and exact
+  addresses remain open.
+
+### Previous placement research checkpoint — 28 November 2026
+
+Since the previous workstream update, exact-address coverage rose by 12 and
+facility-only coverage by one. Locality-only records fell from 137 to 124.
+
+| Prefecture | Newly saved exact addresses |
+| --- | ---: |
+| Hyogo | 5 |
+| Gunma | 3 |
+| Akita | 2 |
+| Gifu | 2 |
+
+- **Yurihonjo Maego `0521040`.** The September 2016 reporting handover,
+  branch relocation records, and current observations identify the Yuri General
+  Branch Office grounds. The city lists the facility at
+  `秋田県由利本荘市前郷字御伊勢下4番地1`.
+  [Relocation bulletin](https://www.city.yurihonjo.lg.jp/_res/projects/default_project/_page_/001/004/807/1004807_003.pdf#page=3) · [Facility directory](https://www.city.yurihonjo.lg.jp/shisetsu/1002005/1005602/1006190.html)
+- **Takayama Ichinomiya `2120333`.** The March 2000 JMA bulletin names the
+  former Miya Village Hall. Historic and current records support continuity
+  at the present Ichinomiya Branch Office grounds,
+  `岐阜県高山市一之宮町3100番地`.
+  [JMA bulletin](https://dl.ndl.go.jp/view/prepareDownload?contentNo=1&itemId=info%3Andljp%2Fpid%2F1938342#page=69) · [Facility directory](https://www.city.takayama.lg.jp/shisetsu/1004139/1000027/1001409.html)
+- **Mitane Kado `0534834`.** Municipal records and current observation maps
+  support the Kotooka Regional Center grounds. The exact address of the
+  meter site remains open.
+  [Municipal facility page](https://www.town.mitane.akita.jp/soshikikarasagasu/somuka/1/360.html) · [Observation map](https://www.j-risq.bosai.go.jp/report/mun/05348/R/20260625073031/0173/00001/R-20260625073031-0173-00001-GSI_OBS.png)
+
+The JSON also records the narrower localities at Yurihonjo Iwatanimachi
+`0521039`, Yurihonjo Higashiyuri Oikata `0521035`, and Daisen Jinguji
+`0521240`. Their facilities and exact addresses remain open.
+
+### Previous placement research checkpoint — 28 November 2026
+
+Since the previous workstream update, exact-address coverage rose by 125 and
+facility-only coverage by one. Locality-only records fell from 263 to 137.
+The JSON records the evidence and precision for each station.
+
+- **Miyaki Kitashigeyasu `4134636`.** Multiple current observation maps and
+  town parking documents identify the south parking area of the town hall
+  and disaster management center at `佐賀県三養基郡みやき町大字東尾737番地5`.
+  This establishes the current placement after the 2017 changeover.
+  [Town parking plan](https://www.town.miyaki.lg.jp/var/rev0/0027/2146/125929162544.pdf) · [Town hall address](https://www.town.miyaki.lg.jp/shokai/access.html)
+- **Uruma Yonashiro Henza `4721334`.** The current observation map and
+  cadastral boundary place the meter on the Yokatsu Fire Station Henza
+  Substation grounds at `沖縄県うるま市与那城平安座2459番地`.
+  [Observation map](https://www.j-risq.bosai.go.jp/report/mun/47213/R/20260520114651/0030/00001/R-20260520114651-0030-00001-GSI_OBS.png) · [Uruma fire service directory](https://www.city.uruma.lg.jp/2001006007/contents/2385.html)
+- **Tanba-Sasayama Miyada `2822130`.** Current observation maps distinguish
+  the Nishiki Senior Welfare and Day Service Center grounds at
+  `兵庫県丹波篠山市宮田216番地` from the separately addressed branch office.
+  [Observation map](https://www.j-risq.bosai.go.jp/report/mun/28221/R/20261108010451/0089/00001/R-20261108010451-0089-00001-GSI_OBS.png) · [City siting ordinance](https://www.city.tambasasayama.lg.jp/section/reiki_int/reiki_honbun/j700RG00000316.html)
+
+The main locality-only queues are Gifu (30), Hyogo (27), and Akita (15).
+Gifu's remaining sites need individual installation records or completed
+relocation plans. In Hyogo and Akita, prioritize site plans where current
+observations fall near separate properties. Verify the exact meter parcel
+for the already documented facilities, including Karatsu Hizen `4120240`,
+as those records become available.
+
+### Previous placement research checkpoint — 28 November 2026
+
+Since the preceding checkpoint, 61 stations gained an exact published address
+and one gained a documented facility. The locality-only count fell from 325
+to 263. The saved JSON contains the station-level evidence.
+
+| Prefecture | Newly saved exact addresses |
+| --- | ---: |
+| Gifu | 32 |
+| Ibaraki | 11 |
+| Ōita | 8 |
+| Hyogo | 7 |
+| Saga | 3 |
+
+- **Bando Yama `0822835`.** The city recorded the meter move when the former
+  Sashima office was demolished. Post-move observation maps and the municipal
+  site plan identify the Bando Local History Museum Muse and Sashima Library
+  grounds at `茨城県坂東市山2726番地`. The meter's position within the grounds
+  remains unverified. [Move notice](https://xml.kishou.go.jp/20250624_jmaxml_info.pdf) · [Municipal site plan](https://www.city.bando.lg.jp/data/doc/1496205614_doc_40_0.pdf#page=2)
+- **Kawaue `2120637`.** Two current observations and property boundaries
+  support the shared Kawaue General Office and Community Center grounds at
+  `岐阜県中津川市川上1437番地1`. This resolves the current host left open in an
+  earlier checkpoint. [City facility history](https://www.city.nakatsugawa.lg.jp/soshikikarasagasu/kawaue/local/1338.html)
+- **Ōita Notsuharu `4420135`.** The survey and current observations support
+  the Notsuharu Citizens' Center and Branch Office grounds. The civic
+  center's listed address and the surveyed meter lot differ, so the meter's
+  exact address remains open. [Installation survey](https://www.jishin.go.jp/main/chousakenkyuu/beppu_haneyama/h27/27Report_Chap3_3.pdf) · [Municipal directory](https://www.city.oita.oita.jp/o029/shisejoho/annai/1000000000335.html)
+- **Locality and relocation follow-up.** Four records gained more precise
+  localities: Bungotakada Mime `4420932`, Yufu Shonai Kakihara `4421335`,
+  Kitaibaraki Nakago Kami-Sakurai `0821540`, and Sakuragawa Makabecho Ta
+  `0823134`. Updated evidence for Shimotsuma Kinu `0821034` and Yufu
+  Yufuin Kawakami `4421336` narrows the current sites to property boundaries.
+  Both still need a record that identifies the occupied parcel.
+
+### Previous placement research checkpoint — 28 November 2026
+
+Since the preceding checkpoint, the saved batches increased exact-address
+coverage by 82 and facility-only coverage by two. Locality-only records
+fell from 409 to 325.
+
+- **Mie.** Every station now has a published site address. For Inabe
+  Fujiwara Ichiba `2421437`, the city's meter-circuit record and asset map
+  identify the Fujiwara Community Fire Center grounds at
+  `三重県いなべ市藤原町市場125番地4`. The asset map distinguishes this site from
+  the former civic office. [City circuit record](https://www.city.inabe.mie.jp/_res/projects/default_project/_page_/001/014/543/r6zimuzigyouhyouka02.pdf) · [City asset map, PDF page 29](https://www.city.inabe.mie.jp/_res/projects/default_project/_page_/001/010/025/r2kaitei.pdf#page=29)
+- **Saga.** Ogi `4120839` is recorded on the Oujoukan Cultural Center
+  grounds at `佐賀県小城市小城町158番地4`. The Karatsu Hizen `4120240` record
+  identifies the Hizen Civic Center and Cultural Hall grounds. The meter's
+  exact parcel remains unverified. [Ogi facility register](https://www.city.ogi.lg.jp/main/4989.html) · [Karatsu facilities contract](https://www.city.karatsu.lg.jp/site/nyusatsu/46780.html)
+- **Relocations.** Miyaki Kitashigeyasu `4134636` remains at locality
+  precision. The former town hall installation is documented, but the
+  current station map does not establish the lot occupied after the 2017
+  changeover. Former installations for Ureshino `4120933` and Yoshinogari
+  `4132732` and `4132733` are recorded as historical evidence. Their
+  November 2026 successors still need current placements.
+  [Miyaki field survey](https://taro.eri.u-tokyo.ac.jp/saigai/fukuoka/) · [Miyaki current station map](https://www.j-risq.bosai.go.jp/report/mun/41346/R/20261119022231/0071/00001/R-20261119022231-0071-00001-GSI_OBS.png) · [JMA successor notice](https://xml.kishou.go.jp/20261019_jmaxml_info.pdf)
+
+### Previous placement research checkpoint — 28 November 2026
+
+The saved batches added 24 exact published addresses since the preceding
+checkpoint. Two stations already had a documented facility, and 22 had
+locality-level information. The totals use those saved changes.
+
+| Prefecture | Station IDs with newly saved addresses |
+| --- | --- |
+| Tokyo | `1311631`, `1311753`, `1312352` |
+| Kanagawa | `1410442`, `1421631` |
+| Tochigi | `0920336`, `0920532`, `0920831`, `0920932`, `0921034`, `0921634`, `0936131`, `0938431` |
+| Yamanashi | `1936431` |
+| Hyogo | `2821531`, `2822633` |
+| Ibaraki | `0820533` |
+| Mie | `2420136`, `2421632`, `2421637`, `2430331`, `2456231` |
+| Gifu | `2120431`, `2120532` |
+
+- **Shioya Tamanyu `0938431`.** The former instrument was on the old town hall
+  grounds. JMA records the station's move, and the new hall's construction
+  completion date matches the start of the new reporting series. The new host
+  grounds are recorded at `栃木県塩谷郡塩谷町大字玉生955番地3`. The meter's
+  position within the grounds remains unverified.
+  [JMA relocation notice](https://xml.kishou.go.jp/20231201_jmaxml_info.pdf#page=3) · [Construction completion](https://sgec-pefcj.jp/2024/02/28/newsrelease-_shioya-shi/) · [Town address](https://www.town.shioya.tochigi.jp/info/2158)
+- **Seki Itadori `2120532`.** A 2004 JMA bulletin names the former village hall.
+  The continuous reporting series and Seki's merger records link it to the
+  current Itadori Branch Office grounds at `岐阜県関市板取1643番地17`.
+  [JMA bulletin](https://www.jma.go.jp/jma/press/0402/09c/1601yuukan.pdf#page=3) · [Seki merger records](https://www.city.seki.lg.jp/cmsfiles/contents/0000022/22949/11_bessatu.pdf#page=1)
+- **Gifu locality follow-up.** JMA's archived bulletin supports Hachiman as the
+  subdistrict for Seki Mugegawa `2120533`. It also identifies the former village
+  halls for Nakatsugawa Kawaue `2120637` and Hirukawa `2120639`. The current
+  host facilities for all three remain unverified.
+  [JMA bulletin](https://www.jma.go.jp/jma/press/0402/09c/1601yuukan.pdf#page=3)
+
+### Previous placement research checkpoint — 28 November 2026
+
+Seven stations moved from locality-level information to an exact published
+facility address since the 22 November checkpoint. Six addresses describe the
+grounds that host the station. Shibuya's operator record names the main building.
+
+| Station | Saved facility | Published Japanese address |
+| --- | --- | --- |
+| `1434131` Ōiso Gakkyō | Ōiso Municipal Kokufu Elementary School grounds | `神奈川県中郡大磯町月京18番1号` |
+| `0748331` Hanawa | Hanawa Town Office grounds | `福島県東白川郡塙町大字塙字大町三丁目21番地` |
+| `0822331` Itako Tsuji | Itako City Hall main building grounds | `茨城県潮来市辻626番地` |
+| `0822733` Chikusei Kadoi | Kyowa Government Complex grounds | `茨城県筑西市門井1962番地2` |
+| `0720836` Kitakata Shiokawa | Shiokawa General Branch Office grounds | `福島県喜多方市塩川町字東岡320番地1` |
+| `1311332` Shibuya Udagawachō | Shibuya City Hall main building | `東京都渋谷区宇田川町1番1号` |
+| `0822734` Chikusei Ebigashima | Akeno Branch Office grounds | `茨城県筑西市海老ヶ島1300番地` |
+
+- The Ōiso SK-net point and the town's campus plan identify the elementary
+  school grounds. [SK-net waveform](http://www.sknet.eri.u-tokyo.ac.jp/EVENT/2026/202611080104/KNG.OIS.html) · [Town campus plan, PDF page 8](https://www.town.oiso.kanagawa.jp/material/files/group/24/051005_2.pdf#page=8)
+- Setagaya `1311231` and Arakawa `1311830` now cite the verified 8 November
+  operator records. Arakawa's saved note now dates the earlier open status.
+  [Setagaya SK-net record](http://www.sknet.eri.u-tokyo.ac.jp/EVENT/2026/202611080104/TKY.1120.html) · [Arakawa SK-net record](http://www.sknet.eri.u-tokyo.ac.jp/EVENT/2026/202611080104/TKY.1180.html)
+
+### Previous placement research checkpoint — 22 November 2026
+
+The coverage totals come from the saved batches since 21 November. Those
+batches added 177 exact addresses and two facility-only records. The JSON
+was verified to contain 4,360 unique station codes.
+
+| Station | Saved facility or locality | Published Japanese address |
+| --- | --- | --- |
+| `0720737` Sukagawa | Sukagawa City Hall grounds | `福島県須賀川市八幡町135番地` |
+| `0720433` Iwaki | Iwaki City Hall grounds | `福島県いわき市平字梅本21番地` |
+| `4142535` Shiroishi Ariake | Shiroishi Community Exchange Center grounds | `佐賀県杵島郡白石町大字坂田253番地1` |
+| `1110331` Ōmiya Daimon | Saitama Municipal Omiya Elementary School grounds | `埼玉県さいたま市大宮区大門町3丁目3番地` |
+| `0822935` Inashiki Isatsu | Shintone District Center | `茨城県稲敷市伊佐津3239番地1` |
+| `0822936` Inashiki Kessa | Inashiki City Hall Azuma Branch Office | `茨城県稲敷市結佐1545番地` |
+| `0822937` Inashiki Sukazu | Sakuragawa District Center | `茨城県稲敷市須賀津208番地` |
+| `3321538` Mimasaka Mirai | Mimasaka City Hall and Disaster Prevention Park grounds | Street number unverified |
+| `0822535` Hitachiomiya Takabu | Miwa Regional Center grounds | Main building and south annex have different published lot numbers |
+| `1223439` Minamiboso Wada | Nigaura | The mapped point is too close to a lot boundary to assign a facility address |
+
+- The Inashiki expenditure records identify the facilities that received
+  the relocated meters. The city directory publishes all three addresses.
+  [FY2016 relocation record](https://www.city.inashiki.lg.jp/data/doc/1508228989_doc_140_0.pdf#page=120) · [FY2017 relocation record](https://www.city.inashiki.lg.jp/data/doc/1594112382_doc_209_0.pdf#page=130) · [Facility directory](https://www.city.inashiki.lg.jp/map.php?category=1&type=0)
+- The SK-net inventory locates the Ōmiya sensor at the elementary school.
+  The ward office falls outside the current JMA mapping cell.
+  [SK-net Saitama inventory](http://www.sknet.eri.u-tokyo.ac.jp/OBS/obs_saitama.html) · [School address](https://omiya-e.saitama-city.ed.jp/index.html)
+- Akashi's municipal plan identifies the Nakasaki and Futami fire station
+  branches. Their facility names are now saved in existing exact-address
+  entries `2820300` and `2820321`.
+  [Akashi disaster plan, PDF page 125](https://www.city.akashi.lg.jp/documents/2009/akashibousaiplan2025.pdf#page=125)
+- Setagaya `1311231` and Arakawa `1311830` already had saved addresses backed
+  by the August 2024 SK-net records. Their citation updates were still pending
+  at this checkpoint.
+
+### Previous placement research checkpoint — 21 November 2026
+
+| Station | Saved facility | Published Japanese address |
+| --- | --- | --- |
+| `0720132` Fukushima Goroūchimachi | Fukushima City Hall | `福島県福島市五老内町3番1号` |
+| `0744430` Mishima Miyashita | Mishima Town Hall | `福島県大沼郡三島町大字宮下字宮下350` |
+| `4420544` Saiki Tsurumi | Saiki City Tsurumi Regional Office | `大分県佐伯市鶴見大字地松浦2008番地6` |
+
+- Fukushima's disaster chronicle identifies the City Hall station that
+  reported on 11 March 2011. JMA's catalogue dates the current station record
+  to December 2010. [City disaster chronicle](https://www.city.fukushima.fukushima.jp/material/files/group/107/15773_2.pdf)
+- Mishima's February 2015 newsletter identifies the Town Hall meter as the
+  source of local intensity readings. JMA lists Miyashita as the town's only
+  reporting station. [Town newsletter](https://www.town.mishima.fukushima.jp/uploaded/attachment/2217.pdf)
+- The Beppu–Haneyama inventory identifies Tsurumi Regional Office and its
+  instrument. The office address appears in city records before and after
+  the 2018 domestic-code change. JMA inspected the active station in January
+  2022. [Installation inventory](https://www.jishin.go.jp/main/chousakenkyuu/beppu_haneyama/h27/27Report_Chap3_3.pdf) · [JMA inspection](https://www.data.jma.go.jp/fukuoka/gyomu/osirase/20220122_jma-mot_oita.pdf)
+- Eleven open stations gained source notes on relocations, historical hosts,
+  or competing sites. They are Sukagawa `0720737`, Yugawa `0742232`,
+  Ōmiya `1110331`, Iga `2421637`, `2421638`, and `2421639`,
+  Toba `2421132`, Kumano `2421232`, Saga Kubota `4120142`, Saga Kawasoe
+  `4120144`, and Taketa Ogi `4420836`.
+
+The three saved addresses bring the exact-address count from 3,734 to 3,737
+and reduce the open queue from 620 to 617. Six remain facility-only.
+
+#### Placement evidence subsequently saved in the JSON
+
+- **Sukagawa `0720737` and Iwaki `0720433`.** JMA's 2021 and 2022 waveform
+  files agree on each instrument's position after its 2017 move (waveform
+  sites `57004` and `57048`). GSI imagery and the official city grounds
+  plans place them on their respective City Hall grounds. The cities publish
+  `福島県須賀川市八幡町135番地` and `福島県いわき市平字梅本21番地`.
+  [JMA 2021 data](https://www.data.jma.go.jp/eqev/data/kyoshin/jishin/2102132307_fukushima-oki/index.html) · [JMA 2022 data](https://www.data.jma.go.jp/eqev/data/kyoshin/jishin/2203162336_fukushima-oki/index.html) · [Sukagawa parking plan](https://www.city.sukagawa.fukushima.jp/shisei/gaiyo/city_profile/honchosya/1002563.html) · [Sukagawa address](https://www.city.sukagawa.fukushima.jp/shisetsu/1004367/1002486.html) · [Iwaki grounds plan](https://www.city.iwaki.lg.jp/www/contents/1450321435348/simple/honntyousyayoukyusuijyun.pdf) · [Iwaki address](https://www.city.iwaki.lg.jp/www/contents/1001000001643/index.html)
+- **Shiroishi Ariake `4142535`.** The 28 July 2026 JMA waveform file for
+  site `91046` places the instrument inside cadastral lot Sakata 253-1.
+  Shiroishi lists the former Ariake Branch Office at
+  `佐賀県杵島郡白石町大字坂田253番地1`. The JSON now records the current
+  facility as Shiroishi Community Exchange Center grounds. The town's
+  ordinance confirms the lot. [Town ordinance](https://www.town.shiroishi.lg.jp/reiki/reiki_honbun/r080RG00000442.html)
+  [JMA waveform](https://www.data.jma.go.jp/eqev/data/kyoshin/jishin/2607281627_kumamoto/data/acc20260728000191046.csv) · [Cadastral polygons](https://www.geospatial.jp/ckan/dataset/aigid-moj-41425) · [Town facility listing](https://www.town.shiroishi.lg.jp/jyuumin/shisetsu/_1620.html)
+
+### Previous placement research checkpoint — 14 November 2026
 
 - **Ōita Prefecture.** Table 3.3.4-1 of the FY2015 Beppu–Haneyama fault-zone
   report gives installation sites and reporting labels. The JMA historical
@@ -2928,33 +3652,59 @@ and the former Takanabe Town Hall parcel differs from its current office.
 
 ## Exact next steps
 
+- Seek installation or maintenance records tying Sakai Asahimachi
+  `0854631` to a numbered lot, and comparable records identifying the current
+  installations for Awaji Iwaya `2822634`, Namegata Aso `0823333`, Kyotamba
+  Komo `2640733`, and Fukuchi Benjo `4061033`. Retain the saved source notes
+  on the former facilities and proposed locations when checking new evidence.
+- Verify the receiving sites for Ureshino `4120934`, Mitagawa `4132734`,
+  Higashisefuri `4132735`, Chiran `4622333`, and Ochi `4120244` using
+  installation or handover records. For the archived Higashisefuri `4132733`
+  and Ochi `4120243` records, seek the individual lots within the documented
+  former civic grounds.
+  [JMA station change notice](https://xml.kishou.go.jp/20261019_jmaxml_info.pdf#page=3) · [JMA bulletin before the switch](https://www.jma.go.jp/bosai/quake/data/20261119022646_20261119022225_VXSE5k_1.json)
+- Setagaya and Arakawa's November SK-net references are saved in the JSON.
+- Miwa `0822535` has a published two-lot facility address. Keep the individual
+  meter lot open pending an installation record. Seek a completed installation
+  record for the western approach at Naganohara `1042431`.
+- For Yufu Yufuin Kawakami `4421336`, seek a completed relocation record or
+  site plan that identifies the meter parcel. Shimotsuma Kinu `0821034` now
+  has a published facility address, with the precise mounting point open.
+- Seek installation records for the exact street address of Sayo Town Hall
+  and Health Center `2850130` and the Nango Branch Office frontage `4543130`.
+  Shimojishima Airport `4721439` now has a published facility address.
+  Seek the receiving-site record for Hyuga Togo Yamage `4520632`.
+- Himeji Shirahama `2820145` now has the fire branch's published grounds
+  address. The precise mounting point remains open.
+  [Himeji fire branch](https://www.city.himeji.lg.jp/anzen/0000007118.html)
+- Ogaki Marunouchi `2120234` still needs a meter installation plan. Current
+  observation maps center just south of City Hall across the street. The spring
+  2021 station activation coincides with work on the City Hall grounds.
+  Chikugo Yamanoi `4021130` remains at locality precision. The city says its
+  public listing stops at Yamanoi to prevent tampering.
+  [Ogaki observation map](https://www.j-risq.bosai.go.jp/report/mun/21383/R/20261108010451/0089/00001/R-20261108010451-0089-00001-GSI_OBS.png) · [Ogaki City Hall project](https://www.city.ogaki.lg.jp/0000053160.html) · [Chikugo City response](https://www.city.chikugo.lg.jp/shisei/_5644/_7347/_31889.html?media=pc)
+
 1. Seek the prefecture’s site schedule or design specifications for Fukushima’s
    2024 seismic-intensity network renewal tender `24-05010-0002`. Check whether
-   it names the physical meter installations, including Date Maekawara
-   `0721336`. For Ōkawa Sakemi `4021230`, seek a prefectural site inventory or
-   the 2025 maintenance specifications. For Tsuchiura Tanaka `0820332`, seek
-   an installation or transfer record that identifies the host. Follow Hashima
+   it names the physical meter installations. Date Maekawara `0721336` now has
+   a published host address. For Ōkawa Sakemi `4021230`, seek a prefectural site inventory or
+   the 2025 maintenance specifications. Tsuchiura Tanaka `0820332` now has a saved address
+   at the fire department headquarters and fire station grounds. Follow Hashima
    `2120932`'s actual completed meter-move destination, not its
    current City Hall footer or undated Panasonic case. Resume Gifu's official
    login-free procurement route during published weekday hours for tender
    `21111111520250001`'s individual site inventory; do not retry the third-party
-   registration gate. Alternatively, seek unequivocal Yuzukami `0921034` host
-   evidence or Kanuma's actual post-rebuilding sensor destination. Honcho
-   `0921033` is now saved and is not an outstanding placement. Ohtawara's
+   registration gate. Kanuma `0920532` and the Ohtawara stations Yuzukami
+   `0921034` and Honcho `0921033` have saved host-site addresses. Ohtawara's
    annual-report and current-plan text checks are completed; do not repeat
    them as uninspected leads. Fujisato's recovered R7 plan searches are saved
    provenance, with volume ③ still unsearched; prefer an individual installation
    inventory or site contract rather than repeating the five completed volumes.
-   Mimasaka's named public-GIS
-   feature lookup is completed and its obsolete Sakaemachi host is saved in
-   provenance; seek a current individual inventory/as-built/completed transfer,
-   not another copy of that former-site record. Toshima's current adopted-plan
-   text searches and Sano's locality-only FAQ are completed without a new host.
-   Akabane's facility identity is saved, but its exact sensor-site address still
-   needs retention/transfer evidence after the 2020 office return; recover the
-   official original/completion of the 2019 tender lead, not merely the new
-   office address. Senju's host-site address is saved and must not be researched
-   again as an unassigned placement. Alternatively, inspect
+   The former Sakaemachi host remains in Mimasaka's provenance. Its current
+   City Hall and Disaster Prevention Park grounds are saved. Toshima's adopted-plan
+   text searches and Sano's locality-only FAQ are completed. Final host-site
+   addresses for Toshima Minami-Ikebukuro `1311631` and Akabane `1311753`
+   are saved, as is Senju's. Alternatively, inspect
    Ebino's mostly scanned agreement pages or follow the three
    saved Miyazaki historical-host/current-address gaps above. Ebino's laws/rules
    and transport/public-facility appendix text searches are completed, not pending.
@@ -2965,43 +3715,36 @@ and the former Takanabe Town Hall parcel differs from its current office.
    saved and must not be treated as an outstanding address gap. First check
    the relevant JSON records before researching already-addressed stations.
    Inspect complete installation statements and independent current facility
-    addresses before saving. Alternatively, seek Shiraoka's current meter host or
-   Omiya Daimoncho's actual placement. Tokigawa's direct main-building guide is
+   addresses before saving. The Ōmiya Daimon elementary school placement is
+   saved. Tokigawa's direct main-building guide is
    recovered and its address saved. All listed Saitama and Tokyo placement
    scripts are already applied: do not rerun them. Continue the remaining public Tokyo inventory rows with
    independently verified addresses and relocation continuity. Alternatively,
-   seek a public Mimasaka as-built/completed-transfer record, or a
-   direct Fukushima municipal installation/relocation inventory, rather than
+   seek a direct Fukushima municipal installation or relocation inventory rather than
    repeating the completed Tamura/Motomiya/Otama/Samegawa plan text searches.
    Noshiro's and Yokote's selected Akita plan/appendix text searches are also
-   completed without another host. Mimasaka's
-   basic-design drawing and JMA notice are now inspected and saved; do not
-   repeat them or promote the planned host without completion evidence. The
-   Saga annual report, Kasuga volumes, selected Sumida information volumes and
+   completed without another host. The Saga annual report, Kasuga volumes, selected Sumida information volumes and
    Izumizaki text searches are completed; Chuo's misencoded main-plan search
    remains qualified; alternate revision/appendix text searches are now completed
    without direct host proof. Akita's
    2017 network-update site inventory remains a lead, but Kosaka's current
    plan link is recovered and Ikawa/Mitane text searches are completed.
-   Continue Mie at the 2019 network-update site inventory,
-   Iga's exact relocated destination and current Toba meter continuity; the full
-   2008 Toba committee text has already been read. Fujiwara's latest inventory
-   pages are now visually inspected and their ambiguity saved; read the
-   consolidation records and seek completed sensor-transfer evidence rather
-   than repeating those pages. Follow Yokkaichi and remaining Kanagawa leads above.
+   Mie's placement-address queue is complete. Recheck the relevant JSON rows
+   before pursuing earlier Kanagawa and Saga leads. The current Miyaki
+   Kitashigeyasu host `4134636` and its address are saved.
    Continue JSON-only research. The listed Hida/Takayama/Gero, Ikawa/Mitane and
    Narita volume searches are completed without new direct hosts. Chiba's
    general pre-merger-office policy is not individual branch-host proof.
    Kashiwa's adopted plan/appendix text search is
    finished without host proof; seek another direct source and do not equate
-   the 2014 generic seismometer visit with today's reporting meter. Recover the Yamanashi diagram and
-   current host continuity, and find Doshi's post-relocation destination. Then seek the
-   remaining Saitama inventory rows and direct evidence for the remaining
+   the 2014 generic seismometer visit with today's reporting meter. Recover the
+   Yamanashi diagram and verify current host continuity for the remaining
+   Yamanashi stations. Then seek the remaining Saitama inventory rows and direct evidence for the remaining
    Tokyo, Kyoto and Nagahama sites,
-   then following the unfinished Fujiwara, Yokkaichi, relocation, Utsunomiya,
-   Mito-table, Okinawa procurement, and Gifu maintenance-specification leads
-   recorded in the latest continuation checkpoint, the Date/Sukagawa/Iwaki relocation-
-   continuity leads and further Akita host evidence, then prefectural maintenance
+   then following the unfinished relocation, Utsunomiya, Mito-table,
+   Okinawa procurement, and Gifu maintenance-specification leads
+   recorded in the earlier continuation checkpoints, the Date relocation lead
+   and further Akita host evidence, then prefectural maintenance
    specifications and direct municipal evidence in still-unfilled prefectures.
    Do not treat a former or
    relocated office as a current station placement without direct evidence.
@@ -3022,8 +3765,69 @@ and the former Takanabe Town Hall parcel differs from its current office.
 - Research artifacts were committed as `15adfa0` and `5bf125a`, both titled
   `Prepared sources for better English-name association for stations.`
 - `5bf125a` also added `/tools/source/mt_town_all.csv` to `.gitignore`.
-- Current branch is local `main`; this workstream was resumed from `82c8c05`.
-- App version is `0.9.84aa` / versionCode `206`; the cumulative changelog entry
+- The 2 December checkpoint is on local `main` at `3ce1169`. The November
+  catalogue implementation and placement research are local changes. The
+  station JSON SHA-256 is
+  `5EAB643652179318FA6DA1C84F1F333894AB28792228F781394349DC0747F2B2`.
+- The 21 November checkpoint was recorded on local `main` at `3ce1169`.
+  The placement JSON is an uncommitted local change. Its SHA-256 is
+  `59E51A76019B845B3B39776E8060D30C6156BB81221F5F5F4634A3FFCB3C7146`.
+- The 22 November checkpoint is on local `main` at `3ce1169`. The
+  station metadata JSON is an uncommitted local change. Its SHA-256 is
+  `FDC97A2CE7883FE0C2EC801387C72DC5A038730DA93B510AF669E91110DBC07F`.
+- The previous 28 November checkpoint is on local `main` at `3ce1169`. The
+  uncommitted station metadata JSON has SHA-256
+  `C5F5BA439C5B46D10A5AB808D753C761EFEB15DCFF7361D77EE64239134A8885`.
+- The preceding 28 November checkpoint is on local `main` at `3ce1169`.
+  The uncommitted station metadata JSON has SHA-256
+  `40AD22DF6050A9EDBF14757BECB78FF32728D87E83313DBA34D3D64FC003E028`.
+- The preceding 28 November checkpoint is on local `main` at `3ce1169`.
+  The uncommitted station metadata JSON has SHA-256
+  `9552BA894CD5AAF317BA5798A3A1EB09BA38DFB5A9FD6CCCD2ED2D32098F465B`.
+- The previous workstream update on 28 November was on local `main` at `3ce1169`.
+  The uncommitted station metadata JSON then had SHA-256
+  `C596278C4654D1D87F7BF6D1EECA46BC705774264E0AB64A035BC30D74693777`.
+- The preceding 28 November checkpoint is on local `main` at `3ce1169`.
+  The uncommitted station metadata JSON then had SHA-256
+  `8DA8AFB03A9DB20432D637FC5E34FAC46BC6CD1EEC32A467B079AA3B8D9FDB09`.
+- The preceding 28 November checkpoint is on local `main` at `3ce1169`.
+  The uncommitted station metadata JSON then had SHA-256
+  `9E60DD165D305607A83BFE3735009EB0FF3F85A02A8848CF8A07316FFE7DE3B9`.
+- The preceding 28 November checkpoint is on local `main` at `3ce1169`.
+  The uncommitted station metadata JSON then had SHA-256
+  `0E7830C8E5D0C6E171E4D52E417AB06C00ABF44899A3CE730317456721A5BFD2`.
+- The preceding 28 November checkpoint is on local `main` at `3ce1169`.
+  The uncommitted station metadata JSON then had SHA-256
+  `EF6AA4C2F45D2CAE1F1DDB3213E8053347792011FF5B4CC9328E8F826528269E`.
+- The previous 28 November checkpoint is on local `main` at `3ce1169`.
+  The uncommitted station metadata JSON has SHA-256
+  `8674BBA794329C8114986E6BBBB65F52F3A955C85D00FAC3E8D835AE4FBF521A`.
+- The previous 28 November checkpoint is on local `main` at `3ce1169`.
+  The uncommitted station metadata JSON has SHA-256
+  `4A83D28066EFC11BF6EDF18332391E0C1F172472EFC73BD7A2397549F35EA2C1`.
+- The last 28 November checkpoint is on local `main` at `3ce1169`.
+  The uncommitted station metadata JSON has SHA-256
+  `3B21CF50EFAB6F66B1FE835F1C6F198713F2A69D86DF519C5B6BAB12E69E2030`.
+- The preceding 29 November checkpoint is on local `main` at `3ce1169`.
+  The uncommitted station metadata JSON had SHA-256
+  `1B98313C687CCFD2BD75D7CAD85C23235BCD47CA0F8779884C73B703CAAB7331`.
+- The earlier 29 November checkpoint is on local `main` at `3ce1169`.
+  The uncommitted station metadata JSON has SHA-256
+  `FDB9AB655B93BEE55DA02096EA8B3AEC352C49708D1AA9B6FCEB788668488F6D`.
+- The previous 29 November checkpoint is on local `main` at `3ce1169`.
+  The uncommitted station metadata JSON had SHA-256
+  `9355821FD9EADAF0EB89A3C42F7F974B0F052800D6BA27094465A15DFE9B3A77`.
+- The previous 29 November checkpoint is on local `main` at `3ce1169`.
+  The uncommitted station metadata JSON then had SHA-256
+  `8D758E5C24CD53B2BC59A836B5D6B15672ED7748EC2E844826BA0520AF1EB3CF`.
+- The preceding 29 November checkpoint was on local `main` at `3ce1169`.
+  The uncommitted station metadata JSON then had SHA-256
+  `BFFDE870A9A20B19FACDC09CFAF0576066824A427932B80E090B2E0AB0CB9718`.
+- The latest 29 November checkpoint is on local `main` at `3ce1169`.
+  The uncommitted station metadata JSON has SHA-256
+  `0C19CFFE207B1172578229E9F85CD6A6EDCCFEF4CAF817504E6514542DBD01D0`.
+- At the station-card implementation checkpoint, the app was `0.9.84aa` /
+  versionCode `206`. The changelog entry at that checkpoint
   records the active station-name implementation and the unapproved station-card
   hotfix.
 - The station-code resolver now drives English observed-station rows and idle and
@@ -3058,7 +3862,8 @@ and the former Takanabe Town Hall parcel differs from its current office.
   placements and Nihonodori's facility-only record are preserved. The latest
   placement coverage is listed under Current unfinished point above.
   The formerly pending ten-station fire-host script is applied and included;
-   Arakawa's provenance-only script leaves its placement blank. Yashio's
+   Arakawa's later exact-address entry uses the former Disaster Prevention
+  Center, now the City Hall Annex. Yashio's
    facility and address are recorded in the latest checkpoint above.
   Previously unsaved Saitama town/fire/branch leads are now saved as listed above;
   remaining relocation cases and latest search-only leads are excluded from totals.
