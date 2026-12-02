@@ -13,3 +13,11 @@ Device checks should cover screen-off expiry from the latest bulletin, a new inc
 The same build version adds **Sandbox → Built-in scenarios → Overlapping EEWs**. After the five-second arm delay, synthetic Noto starts first and eastern Shizuoka starts 12 seconds later. Their badges and FULL wavefronts overlap for 63 seconds. Noto then cancels, leaving 20 seconds to inspect Shizuoka alone before it cancels. The replay uses the live packet decoder and active-warning collection under the existing muted built-in Sandbox mode.
 
 After adding the replay, FULL compiled and passed all 213 unit tests, including the shared-timeline and independent-cancellation fixture checks. Map rendering still needs a device check.
+
+## December 2 build follow-up
+
+At the user's request, `0.10.4-dev.8` / 257 removes two redundant safe calls in `MainActivity.kt`. A matching official report already implies a notification launch, and a terminal report already implies a terminal warning. Kotlin can use direct access in those two guarded expressions, preserving null handling at the entry points.
+
+The Gradle wrapper, JAR and generated launcher files were refreshed for 9.9.3. The distribution is pinned to its official SHA-256 checksum, and the generated wrapper JAR matches the official checksum. AGP stays at 9.5.3. Android Studio reran debug assembly and all 225 unit tests successfully on Gradle 9.9.3. Both `MainActivity.kt` warnings are gone. Two separate test compiler warnings remain at lines 121 and 123 of `SilentTestDrillFlowTest.kt`.
+
+The follow-up is local on `main`, based on `9d92924`, which matched GitHub `main` when checked. The compound hotfix remains open for approval. Continue the screen-off and concurrent rendering checks above when validating on a device.

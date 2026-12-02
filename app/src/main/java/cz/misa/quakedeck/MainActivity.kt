@@ -625,7 +625,7 @@ private fun QuakeDeckApp(
     val snapshot = rawSnapshot.withNotificationLaunch(notificationLaunch).let { restored ->
         // A valid cold-start warning can still supply the live wave state.
         // Keep the matching current official report as the visible card.
-        if (officialReportForNotification != null && restored.event == notificationLaunch?.event) {
+        if (officialReportForNotification != null && restored.event == notificationLaunch.event) {
             restored.copy(event = officialReportForNotification)
         } else restored
     }
@@ -928,7 +928,7 @@ private fun QuakeDeckApp(
         ?: selectedEventId?.let { id ->
             snapshot.event.takeIf { it.id == id }
                 ?: snapshot.history.firstOrNull { it.id == id }
-                ?: terminalReport?.takeIf { terminalWarning?.id == id }
+                ?: terminalReport?.takeIf { terminalWarning.id == id }
                 ?: notificationFallbackEvent?.takeIf { it.id == id }
         } ?: snapshot.event
     val selectedEvent = historicalFrame?.event ?: regularSelectedEvent

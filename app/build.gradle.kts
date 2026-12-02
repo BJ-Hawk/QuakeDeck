@@ -279,8 +279,8 @@ android {
         applicationId = "cz.misa.quakedeck"
         minSdk = 26
         targetSdk = 36
-        versionCode = 256
-        versionName = "0.10.4-dev.7"
+        versionCode = 257
+        versionName = "0.10.4-dev.8"
         buildConfigField("boolean", "SANDBOX_ENABLED", sandboxEnabled.toString())
         buildConfigField(
             "String",
